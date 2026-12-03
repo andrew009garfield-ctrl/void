@@ -1,3 +1,4 @@
+import { VOID_CLOUD_AVAILABLE } from "../../config/voidCloud";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Cloud, Key, Cpu, Network, ShieldCheck } from "../icons";
@@ -57,8 +58,12 @@ export function UploadTranscriptionPanel() {
         label: t("settingsPage.transcription.modes.void"),
         description: t("settingsPage.transcription.modes.voidDesc"),
         icon: <Cloud className="w-4 h-4" />,
-        disabled: !isSignedIn,
-        badge: !isSignedIn ? t("common.freeAccountRequired") : undefined,
+        disabled: !VOID_CLOUD_AVAILABLE || !isSignedIn,
+        badge: !VOID_CLOUD_AVAILABLE
+          ? t("common.comingSoon")
+          : !isSignedIn
+            ? t("common.freeAccountRequired")
+            : undefined,
       },
       {
         id: "providers",
@@ -98,6 +103,7 @@ export function UploadTranscriptionPanel() {
   );
   const handleTranscriptionModeSelect = (mode: InferenceMode) => {
     if (!isModeAllowed(mode)) return;
+    if (mode === "void" && !VOID_CLOUD_AVAILABLE) return;
     if (mode === "void" && !isSignedIn) {
       startOnboarding();
       return;

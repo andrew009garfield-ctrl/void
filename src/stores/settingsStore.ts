@@ -1,3 +1,4 @@
+import { VOID_CLOUD_AVAILABLE } from "../config/voidCloud";
 import { create } from "zustand";
 import { API_ENDPOINTS } from "../config/constants";
 import i18n, { normalizeUiLanguage } from "../i18n";
@@ -172,9 +173,18 @@ function defaultLlmModel(mode: InferenceMode, providerId: string, bedrockRegion:
     : defaultModel;
 }
 
+// While the Void cloud is unavailable, a "void" mode (default or saved by an
+// earlier build) must not reach the app: it routes to a backend that is not there.
+function demoteVoid(key: string, value: string): string {
+  if (VOID_CLOUD_AVAILABLE || value !== "void") return value;
+  if (/Provider$/.test(key)) return "";
+  if (!/Mode$/.test(key)) return value;
+  return /cloud/i.test(key) ? "byok" : "providers";
+}
+
 function readString(key: string, fallback: string): string {
-  if (!isBrowser) return fallback;
-  return localStorage.getItem(key) ?? fallback;
+  if (!isBrowser) return demoteVoid(key, fallback);
+  return demoteVoid(key, localStorage.getItem(key) ?? fallback);
 }
 
 // Literal rather than an import from ModelRegistry: ModelRegistry imports this

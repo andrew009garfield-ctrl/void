@@ -1,3 +1,4 @@
+import { VOID_CLOUD_AVAILABLE } from "../../config/voidCloud";
 import {
   filterByokProviderOptionsByPolicy,
   isModeAllowedByPolicy,
@@ -40,7 +41,8 @@ export function getOnboardingSetupAvailability({
     filterByokProviderOptionsByPolicy(llmProviders, "llm", policy).length > 0;
 
   const cloud =
-    isModeAllowedByPolicy(policy, "transcription", "void") &&
+    VOID_CLOUD_AVAILABLE &&
+      isModeAllowedByPolicy(policy, "transcription", "void") &&
     (!agentAllowed || isModeAllowedByPolicy(policy, "llm", "void"));
   const local =
     isModeAllowedByPolicy(policy, "transcription", "local") &&

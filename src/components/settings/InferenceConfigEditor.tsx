@@ -1,3 +1,4 @@
+import { VOID_CLOUD_AVAILABLE } from "../../config/voidCloud";
 import { useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useTranslation } from "react-i18next";
@@ -75,8 +76,12 @@ export default function InferenceConfigEditor({
           label: t(`${prefix}.void`),
           description: t(`${prefix}.voidDesc`),
           icon: <Cloud className="w-4 h-4" />,
-          disabled: !isSignedIn,
-          badge: !isSignedIn ? t("common.freeAccountRequired") : undefined,
+          disabled: !VOID_CLOUD_AVAILABLE || !isSignedIn,
+          badge: !VOID_CLOUD_AVAILABLE
+            ? t("common.comingSoon")
+            : !isSignedIn
+              ? t("common.freeAccountRequired")
+              : undefined,
         },
         {
           id: "providers",
@@ -123,6 +128,7 @@ export default function InferenceConfigEditor({
   const handleModeSelect = useCallback(
     (mode: InferenceMode) => {
       if (!isModeAllowed(mode)) return;
+      if (mode === "void" && !VOID_CLOUD_AVAILABLE) return;
       if (mode === "void" && !isSignedIn) {
         startOnboarding();
         return;

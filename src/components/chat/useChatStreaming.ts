@@ -1,3 +1,4 @@
+import { VOID_CLOUD_AVAILABLE } from "../../config/voidCloud";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import ReasoningService, { type AgentStreamChunk } from "../../services/ReasoningService";
@@ -241,7 +242,7 @@ export function useChatStreaming({
         isProviderImageWired: providerSupportsImages,
       });
       const requestedAttachment = attachScreenContext ? (options?.attachment ?? null) : null;
-      const llmMode = llmConfig.mode || "void";
+      const llmMode = llmConfig.mode || (VOID_CLOUD_AVAILABLE ? "void" : "providers");
       const policyState = usePolicyStore.getState();
       const policyProvider =
         llmMode === "void"
