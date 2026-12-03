@@ -1,5 +1,15 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider, OAuthProvider, browserLocalPersistence, setPersistence } from "firebase/auth";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  OAuthProvider,
+  browserLocalPersistence,
+  setPersistence,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  type ConfirmationResult,
+} from "firebase/auth";
+import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -13,6 +23,7 @@ const firebaseConfig = {
 // Initialize Firebase
 let app: ReturnType<typeof initializeApp> | null = null;
 let auth: ReturnType<typeof getAuth> | null = null;
+let db: Firestore | null = null;
 let googleProvider: GoogleAuthProvider | null = null;
 let microsoftProvider: OAuthProvider | null = null;
 let authReady: Promise<void> = Promise.resolve();
@@ -21,6 +32,7 @@ if (firebaseConfig.apiKey && firebaseConfig.projectId) {
   try {
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
+    db = getFirestore(app);
     googleProvider = new GoogleAuthProvider();
     microsoftProvider = new OAuthProvider("microsoft.com");
     microsoftProvider.setCustomParameters({ prompt: "consent" });
@@ -45,5 +57,15 @@ if (firebaseConfig.apiKey && firebaseConfig.projectId) {
   }
 }
 
-export { app, auth, googleProvider, microsoftProvider, authReady };
+export {
+  app,
+  auth,
+  db,
+  googleProvider,
+  microsoftProvider,
+  authReady,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  type ConfirmationResult,
+};
 export const isFirebaseConfigured = Boolean(auth);

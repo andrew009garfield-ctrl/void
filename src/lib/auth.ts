@@ -1,11 +1,16 @@
 import {
   auth as firebaseAuth,
+  db as firestoreDb,
   googleProvider,
   microsoftProvider,
   isFirebaseConfigured,
+  RecaptchaVerifier,
+  signInWithPhoneNumber,
+  type ConfirmationResult,
 } from "./firebase";
 import {
   GoogleAuthProvider,
+  OAuthProvider,
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
@@ -21,6 +26,13 @@ import {
   type User,
   type UserCredential,
 } from "firebase/auth";
+import {
+  doc,
+  setDoc,
+  getDoc,
+  updateDoc,
+  serverTimestamp,
+} from "firebase/firestore";
 import { openExternalLink } from "../utils/externalLinks";
 
 // Re-export Firebase auth instance for useAuth hook
@@ -30,7 +42,8 @@ import {
   type AuthTokenStateEvent,
 } from "./authRequestContext";
 
-export const AUTH_URL = import.meta.env.VITE_AUTH_URL || "https://void-auth.andrew009garfield.workers.dev";
+export const AUTH_URL = import.meta.env.VITE_AUTH_URL ||
+  (import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ? `https://${import.meta.env.VITE_FIREBASE_AUTH_DOMAIN}` : "");
 
 // Firebase auth instance (null if not configured)
 export const authClient = firebaseAuth;
@@ -210,17 +223,32 @@ export async function signInWithSocial(provider: SocialProvider): Promise<{ erro
 
     if (isElectron) {
       if (provider === "google") {
-        // Open the system browser for Google OAuth.
-        // Upon consent, the worker redirects to void://auth?token=... which main.js captures
-        const callbackUrl = "void://auth";
-        const signinUrl = `${AUTH_URL}/api/desktop-signin/google?callbackURL=${encodeURIComponent(callbackUrl)}`;
-        openExternalLink(signinUrl);
-        return {};
+        if ((window as any).electronAPI?.authGoogleLoopback) {
+          const res = await (window as any).electronAPI.authGoogleLoopback();
+          if (!res?.success || !res?.idToken) {
+            return { error: new Error(res?.error || "Google sign-in was canceled") };
+          }
+          const credential = GoogleAuthProvider.credential(res.idToken, res.accessToken);
+          const result = await signInWithCredential(firebaseAuth, credential);
+          await handleFirebaseUserSignedIn(result);
+          return {};
+        }
+        return { error: new Error("Google sign-in is unavailable in this build") };
       } else if (provider === "microsoft") {
-        const callbackUrl = "void://auth";
-        const signinUrl = `${AUTH_URL}/api/desktop-signin/microsoft?callbackURL=${encodeURIComponent(callbackUrl)}`;
-        openExternalLink(signinUrl);
-        return {};
+        if ((window as any).electronAPI?.authMicrosoftLoopback) {
+          const res = await (window as any).electronAPI.authMicrosoftLoopback();
+          if (!res?.success || !res?.idToken) {
+            return { error: new Error(res?.error || "Microsoft sign-in was canceled") };
+          }
+          const credential = microsoftProvider.credential({
+            idToken: res.idToken,
+            accessToken: res.accessToken,
+          });
+          const result = await signInWithCredential(firebaseAuth, credential);
+          await handleFirebaseUserSignedIn(result);
+          return {};
+        }
+        return { error: new Error("Microsoft sign-in is unavailable in this build") };
       }
       return { error: new Error(`${provider.charAt(0).toUpperCase() + provider.slice(1)} sign-in is not yet supported. Please use Google, Microsoft, or email/password.`) };
     }
@@ -267,6 +295,9 @@ async function handleFirebaseUserSignedIn(result: UserCredential): Promise<void>
   // Update localStorage
   const storage = getLocalStorageSafe();
   storage?.setItem("isSignedIn", "true");
+
+  // Sync profile to Firestore `users` collection
+  syncUserToFirestore(user).catch(() => undefined);
 }
 
 /**
@@ -278,13 +309,17 @@ export async function signInWithSSO(email: string): Promise<{ error?: Error }> {
     const isElectron = Boolean((window as any).electronAPI);
 
     if (isElectron) {
-      const callbackUrl = "void://auth";
-      let signinUrl = `${AUTH_URL}/api/desktop-signin/google?callbackURL=${encodeURIComponent(callbackUrl)}`;
-      if (email?.trim()) {
-        signinUrl += `&login_hint=${encodeURIComponent(email.trim())}`;
+      if ((window as any).electronAPI?.authGoogleLoopback) {
+        const res = await (window as any).electronAPI.authGoogleLoopback(email?.trim());
+        if (!res?.success || !res?.idToken) {
+          return { error: new Error(res?.error || "SSO sign-in was canceled") };
+        }
+        const credential = GoogleAuthProvider.credential(res.idToken, res.accessToken);
+        const result = await signInWithCredential(firebaseAuth, credential);
+        await handleFirebaseUserSignedIn(result);
+        return {};
       }
-      openExternalLink(signinUrl);
-      return {};
+      return { error: new Error("Single sign-on is unavailable in this build") };
     }
 
     if (!firebaseAuth || !googleProvider) {
@@ -524,5 +559,89 @@ export async function refreshIdToken(): Promise<string | null> {
     return await firebaseAuth.currentUser.getIdToken(true);
   } catch {
     return null;
+  }
+}
+
+/**
+ * Sync signed-in user profile to Cloud Firestore `users` collection.
+ */
+export async function syncUserToFirestore(user: User): Promise<void> {
+  if (!firestoreDb) return;
+  try {
+    const userRef = doc(firestoreDb, "users", user.uid);
+    await setDoc(
+      userRef,
+      {
+        uid: user.uid,
+        email: user.email || null,
+        phoneNumber: user.phoneNumber || null,
+        displayName: user.displayName || null,
+        photoURL: user.photoURL || null,
+        lastLoginAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+  } catch (error) {
+    console.warn("Failed to sync user profile to Firestore:", error);
+  }
+}
+
+let recaptchaVerifierInstance: RecaptchaVerifier | null = null;
+
+/**
+ * Setup or get reCAPTCHA verifier for Phone OTP
+ */
+export function setupRecaptchaVerifier(containerId: string): RecaptchaVerifier | null {
+  if (!firebaseAuth) return null;
+  if (!recaptchaVerifierInstance) {
+    recaptchaVerifierInstance = new RecaptchaVerifier(firebaseAuth, containerId, {
+      size: "invisible",
+      callback: () => {
+        // reCAPTCHA solved
+      },
+      "expired-callback": () => {
+        recaptchaVerifierInstance = null;
+      },
+    });
+  }
+  return recaptchaVerifierInstance;
+}
+
+/**
+ * Send Phone Verification OTP
+ */
+export async function sendPhoneOtp(
+  phoneNumber: string,
+  containerId = "recaptcha-container"
+): Promise<{ confirmationResult?: ConfirmationResult; error?: Error }> {
+  try {
+    if (!firebaseAuth) {
+      return { error: new Error("Firebase Auth is not configured") };
+    }
+    const verifier = setupRecaptchaVerifier(containerId);
+    if (!verifier) {
+      return { error: new Error("Could not initialize reCAPTCHA verifier") };
+    }
+    const confirmationResult = await signInWithPhoneNumber(firebaseAuth, phoneNumber, verifier);
+    return { confirmationResult };
+  } catch (error) {
+    return { error: error instanceof Error ? error : new Error("Failed to send verification SMS") };
+  }
+}
+
+/**
+ * Confirm Phone OTP and sign in
+ */
+export async function confirmPhoneOtp(
+  confirmationResult: ConfirmationResult,
+  verificationCode: string
+): Promise<{ user?: User; error?: Error }> {
+  try {
+    const result = await confirmationResult.confirm(verificationCode);
+    await handleFirebaseUserSignedIn(result);
+    await syncUserToFirestore(result.user);
+    return { user: result.user };
+  } catch (error) {
+    return { error: error instanceof Error ? error : new Error("Invalid verification code") };
   }
 }

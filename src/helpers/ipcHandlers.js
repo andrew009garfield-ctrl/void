@@ -11243,6 +11243,27 @@ class IPCHandlers {
       }
     });
 
+    // Desktop Native User OAuth (Google & Microsoft Loopback)
+    ipcMain.handle("auth-google-loopback", async (_event, loginHint) => {
+      try {
+        const { startGoogleAuth } = require("./userAuthOAuth");
+        return await startGoogleAuth({ loginHint });
+      } catch (error) {
+        debugLogger.error("Google Auth Loopback failed", { error: error.message }, "auth");
+        return { success: false, error: error.message };
+      }
+    });
+
+    ipcMain.handle("auth-microsoft-loopback", async (_event, loginHint) => {
+      try {
+        const { startMicrosoftAuth } = require("./userAuthOAuth");
+        return await startMicrosoftAuth({ loginHint });
+      } catch (error) {
+        debugLogger.error("Microsoft Auth Loopback failed", { error: error.message }, "auth");
+        return { success: false, error: error.message };
+      }
+    });
+
     // Google Calendar
     ipcMain.handle("gcal-start-oauth", async () => {
       try {

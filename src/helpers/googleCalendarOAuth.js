@@ -15,12 +15,17 @@ class GoogleCalendarOAuth {
     return (
       process.env.GOOGLE_CALENDAR_CLIENT_ID ||
       process.env.GOOGLE_CLIENT_ID ||
-      "566449186826-9cibtr8971aojqh0k39giq573kcqioci.apps.googleusercontent.com"
+      "823800727736-cgcnig87iglnj35828i0lpif3qqtjtct.apps.googleusercontent.com"
     );
   }
 
   getClientSecret() {
-    return process.env.GOOGLE_CALENDAR_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET || "";
+    const secret =
+      process.env.GOOGLE_CALENDAR_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET;
+    if (!secret) {
+      throw new Error("GOOGLE_CALENDAR_CLIENT_SECRET is not configured");
+    }
+    return secret;
   }
 
   startOAuthFlow() {

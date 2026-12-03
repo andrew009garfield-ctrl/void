@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { getAuth, onAuthStateChanged, type User } from "firebase/auth";
-import { authReady } from "../lib/firebase";
+import { authReady, isFirebaseConfigured } from "../lib/firebase";
 import { AUTH_URL, updateLastSignInTime } from "../lib/auth";
 import {
   observeAuthTokenState,
@@ -43,6 +43,10 @@ export function useAuth() {
 
   // Sync token from Electron's token store (populated via deep link or disk)
   const syncTokenUser = useCallback(async () => {
+    // With Firebase configured, onAuthStateChanged is the only identity source.
+    // This legacy path derives a different account id from the stored token and
+    // fights the Firebase listener, flipping the account scope in a tight loop.
+    if (isFirebaseConfigured) return false;
     if (!window.electronAPI?.authGetTokenState) return false;
 
     try {

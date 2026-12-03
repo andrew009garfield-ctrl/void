@@ -300,9 +300,9 @@ export default function AuthenticationStep({
     try {
       const data = await discoverEmailAuth(email, AUTH_URL);
       if (!data) {
-        // No discovery endpoint on this auth server — default to sign-up; an
-        // existing email is still caught by the duplicate check at sign-up.
-        setAuthMode("sign-up");
+        // No discovery endpoint on this auth server — default to sign-in;
+        // if user does not exist, Firebase returns user-not-found which automatically flips to sign-up.
+        setAuthMode("sign-in");
         return;
       }
       if (data.sso?.available) {
@@ -752,8 +752,8 @@ export default function AuthenticationStep({
             </Button>
           </form>
 
-          {authMode === "sign-in" && (
-            <div className="mt-3 text-xs text-[var(--onboarding-text-secondary)]">
+          <div className="mt-4 flex items-center justify-between text-xs text-[var(--onboarding-text-secondary)]">
+            {authMode === "sign-in" ? (
               <button
                 type="button"
                 onClick={handleForgotPassword}
@@ -762,13 +762,19 @@ export default function AuthenticationStep({
               >
                 {t("auth.passwordForm.forgotPassword")}
               </button>
-            </div>
-          )}
-          <button type="button" onClick={toggleAuthMode} className="sr-only">
-            {authMode === "sign-in"
-              ? t("auth.passwordForm.createAccountLink")
-              : t("auth.passwordForm.signInLink")}
-          </button>
+            ) : <span />}
+
+            <button
+              type="button"
+              onClick={toggleAuthMode}
+              disabled={isSubmitting}
+              className="text-[var(--onboarding-link)] hover:underline font-medium"
+            >
+              {authMode === "sign-in"
+                ? "Need an account? Sign up"
+                : "Already have an account? Sign in"}
+            </button>
+          </div>
         </div>
       </CompactOnboardingFrame>
     );

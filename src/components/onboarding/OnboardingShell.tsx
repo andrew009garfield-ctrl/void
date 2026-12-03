@@ -411,15 +411,51 @@ export function BrandMark({ className = "" }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 1024 1024"
+      viewBox="0 0 512 512"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <circle cx="512" cy="512" r="314" stroke="currentColor" strokeWidth="74" />
-      <path d="M512 383V641" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
-      <path d="M627 457V568" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
-      <path d="M397 457V568" stroke="currentColor" strokeWidth="74" strokeLinecap="round" />
+      <defs>
+        <linearGradient id="brandWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#818cf8" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.9" />
+        </linearGradient>
+        <linearGradient id="brandWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#6366f1" stopOpacity="0.7" />
+          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="brandWaveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#7c3aed" stopOpacity="0.5" />
+        </linearGradient>
+        <linearGradient id="brandMicGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#c4b5fd" />
+          <stop offset="100%" stopColor="#818cf8" />
+        </linearGradient>
+      </defs>
+
+      {/* Sound waves - right */}
+      <path d="M290,200 Q310,232 290,264" fill="none" stroke="url(#brandWaveGrad1)" strokeWidth="8" strokeLinecap="round" />
+      <path d="M312,175 Q344,232 312,289" fill="none" stroke="url(#brandWaveGrad2)" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M335,152 Q376,232 335,312" fill="none" stroke="url(#brandWaveGrad3)" strokeWidth="7" strokeLinecap="round" />
+
+      {/* Sound waves - left */}
+      <path d="M222,200 Q202,232 222,264" fill="none" stroke="url(#brandWaveGrad1)" strokeWidth="8" strokeLinecap="round" />
+      <path d="M200,175 Q168,232 200,289" fill="none" stroke="url(#brandWaveGrad2)" strokeWidth="7.5" strokeLinecap="round" />
+      <path d="M177,152 Q136,232 177,312" fill="none" stroke="url(#brandWaveGrad3)" strokeWidth="7" strokeLinecap="round" />
+
+      {/* Microphone body - pill */}
+      <rect x="236" y="170" width="40" height="74" rx="20" ry="20" fill="url(#brandMicGrad)" />
+
+      {/* Microphone arc/holder */}
+      <path d="M218,240 Q218,292 256,292 Q294,292 294,240" fill="none" stroke="url(#brandMicGrad)" strokeWidth="7" strokeLinecap="round" />
+
+      {/* Microphone stand */}
+      <line x1="256" y1="292" x2="256" y2="324" stroke="url(#brandMicGrad)" strokeWidth="7" strokeLinecap="round" />
+
+      {/* Microphone base */}
+      <line x1="236" y1="324" x2="276" y2="324" stroke="url(#brandMicGrad)" strokeWidth="7" strokeLinecap="round" />
     </svg>
   );
 }

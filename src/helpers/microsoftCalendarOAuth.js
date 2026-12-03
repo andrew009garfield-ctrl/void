@@ -17,7 +17,10 @@ class MicrosoftCalendarOAuth {
   }
 
   getClientId() {
-    return process.env.MICROSOFT_CALENDAR_CLIENT_ID;
+    return (
+      process.env.MICROSOFT_CALENDAR_CLIENT_ID ||
+      "812c62bc-32f0-4e6e-a945-0c1a084da43b"
+    );
   }
 
   startOAuthFlow() {

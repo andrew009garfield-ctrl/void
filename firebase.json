@@ -2,5 +2,18 @@
   "firestore": {
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Void",
+        "supportEmail": "andrew009garfield@gmail.com",
+        "authorizedRedirectUris": [
+          "https://void-auth-app-2.firebaseapp.com/__/auth/handler",
+          "http://localhost"
+        ]
+      }
+    }
   }
 }

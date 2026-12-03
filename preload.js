@@ -754,6 +754,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
   authGetTokenState: () => ipcRenderer.invoke("auth-get-token-state"),
   authSetToken: (token, expectedGeneration) =>
     ipcRenderer.invoke("auth-set-token", token, expectedGeneration),
+  authGoogleLoopback: (loginHint) => ipcRenderer.invoke("auth-google-loopback", loginHint),
+  authMicrosoftLoopback: (loginHint) => ipcRenderer.invoke("auth-microsoft-loopback", loginHint),
   onAuthTokenStateChanged: registerListener(
     "auth-token-state-changed",
     (callback) => (_event, state) => callback(state)
