@@ -1621,6 +1621,9 @@
       "transcript": "النص المفرَّغ",
       "notes": "الملاحظات",
       "conversationWillAppear": "ستظهر المحادثة هنا...",
+      "muteMic": "كتم الميكروفون",
+      "unmuteMic": "إلغاء كتم الميكروفون",
+      "micMuted": "الميكروفون مكتوم",
       "linkedEvent": "الحدث المرتبط",
       "noFolder": "بدون مجلد",
       "participants": "المشاركون"
@@ -1743,7 +1746,8 @@
     },
     "meetingPill": {
       "returnToNote": "العودة إلى التسجيل",
-      "waitingForMicrophone": "في انتظار الميكروفون"
+      "waitingForMicrophone": "في انتظار الميكروفون",
+      "micMuted": "الميكروفون مكتوم"
     },
     "empty": {
       "title": "لا توجد ملاحظات هنا بعد",

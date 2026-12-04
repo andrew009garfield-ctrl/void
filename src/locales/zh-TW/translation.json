@@ -2943,6 +2943,9 @@
       "transcript": "轉錄",
       "notes": "筆記",
       "conversationWillAppear": "對話將顯示在這裡...",
+      "muteMic": "將麥克風靜音",
+      "unmuteMic": "取消麥克風靜音",
+      "micMuted": "麥克風已靜音",
       "linkedEvent": "關聯行程",
       "noFolder": "無資料夾",
       "participants": "參與者"
@@ -3065,7 +3068,8 @@
     },
     "meetingPill": {
       "returnToNote": "返回到錄音",
-      "waitingForMicrophone": "等待麥克風"
+      "waitingForMicrophone": "等待麥克風",
+      "micMuted": "麥克風已靜音"
     },
     "context": {
       "moveToFolder": "移動到資料夾",

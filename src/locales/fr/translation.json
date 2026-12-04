@@ -3286,6 +3286,9 @@
       "transcript": "Transcription",
       "notes": "Notes",
       "conversationWillAppear": "La conversation apparaîtra ici...",
+      "muteMic": "Couper le microphone",
+      "unmuteMic": "Réactiver le microphone",
+      "micMuted": "Microphone coupé",
       "linkedEvent": "Événement lié",
       "noFolder": "Aucun dossier",
       "participants": "Participants"
@@ -3408,7 +3411,8 @@
     },
     "meetingPill": {
       "returnToNote": "Revenir à l'enregistrement",
-      "waitingForMicrophone": "En attente du microphone"
+      "waitingForMicrophone": "En attente du microphone",
+      "micMuted": "Microphone coupé"
     },
     "empty": {
       "title": "Aucune note ici pour l'instant",

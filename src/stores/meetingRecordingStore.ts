@@ -117,6 +117,8 @@ interface MeetingRecordingState {
   systemAudioInterruptedDeliveredNonce: number;
   currentMicLevel: number;
   micCaptureStatus: "inactive" | "active" | "reconnecting" | "unavailable";
+  /** The user muted the microphone for this recording; system audio keeps going. */
+  micMuted: boolean;
   windowWidth: number;
 }
 
@@ -461,6 +463,7 @@ export const useMeetingRecordingStore = create<MeetingRecordingState>()(() => ({
   systemAudioInterruptedDeliveredNonce: 0,
   currentMicLevel: 0,
   micCaptureStatus: "inactive",
+  micMuted: false,
   windowWidth: typeof window !== "undefined" ? window.innerWidth : SIDE_PANEL_BREAKPOINT_PX,
 }));
 
@@ -473,6 +476,32 @@ function reportMeetingError(error: string, extra: Partial<MeetingRecordingState>
 }
 
 export const getMicAnalyser = (): AnalyserNode | null => micAnalyser;
+
+// A disabled track keeps delivering silent frames on the same clock, so the
+// provider socket, the audio timeline and the mic gate all carry on as if the
+// user had simply stopped talking. The meeting app's own mic is untouched.
+const applyMicMuted = (stream: MediaStream | null, muted: boolean): void => {
+  stream?.getAudioTracks().forEach((track) => {
+    track.enabled = !muted;
+  });
+};
+
+export function setMicMuted(muted: boolean): void {
+  if (!isRecordingFlag) return;
+  if (useMeetingRecordingStore.getState().micMuted === muted) return;
+  applyMicMuted(micStream, muted);
+  useMeetingRecordingStore.setState(
+    muted ? { micMuted: true, micPartial: "", currentMicLevel: 0 } : { micMuted: false }
+  );
+  logger.debug("Meeting microphone mute changed", { muted }, "meeting");
+  // Main's auto-end can't hear the room through a muted mic. A start still
+  // connecting resends this once its session is live.
+  if (activeRecordingSessionId) {
+    void window.electronAPI
+      ?.meetingTranscriptionSetMicMuted?.(activeRecordingSessionId, muted)
+      .catch(() => undefined);
+  }
+}
 
 export const getActiveRecordingSessionId = (): string | null => activeRecordingSessionId;
 
@@ -683,6 +712,7 @@ async function cleanup(): Promise<void> {
     micStream?.getTracks().forEach((t) => t.stop());
   } catch {}
   micStream = null;
+  useMeetingRecordingStore.setState({ micCaptureStatus: "inactive" });
 
   try {
     await micContext?.close();
@@ -842,6 +872,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
       systemAudioSilentWarning: false,
       systemAudioInterrupted: null,
       micCaptureStatus: "inactive",
+      micMuted: false,
     });
 
     isRecordingFlag = true;
@@ -876,6 +907,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
       setupSystemCaptureResult = { stream: null, error: null };
       isRecordingFlag = false;
       isStartingFlag = false;
+      useMeetingRecordingStore.setState({ micMuted: false });
       await teardownFailedMeetingRecordingSetup({
         stopBarrier: meetingRecordingStopBarrier,
         cleanup,
@@ -1011,6 +1043,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
         reportMeetingError(startResult?.error || "Failed to start meeting transcription", {
           isRecording: false,
           isTranscribing: false,
+          micMuted: false,
         });
         stopMediaStream(micResult);
         stopMediaStream(systemCaptureResult.stream);
@@ -1276,6 +1309,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
       let micPipelinePromise: Promise<void> | null = null;
       if (micResult) {
         micStream = micResult;
+        applyMicMuted(micResult, useMeetingRecordingStore.getState().micMuted);
         setupMicResult = null;
         const ctx = new AudioContext({ sampleRate: 24000 });
         micContext = ctx;
@@ -1288,8 +1322,13 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
         micPipelinePromise = createAudioPipeline({
           stream: micResult,
           context: ctx,
-          onChunk: (chunk) => {
+          onChunk: (captured) => {
             if (!isRecordingFlag || activeRecordingSessionId !== sessionId) return;
+            // Frames already in the worklet when mute lands, or from a replacement
+            // track not yet disabled, must not leave the renderer either.
+            const chunk = useMeetingRecordingStore.getState().micMuted
+              ? new ArrayBuffer(captured.byteLength)
+              : captured;
             if (socketReady) {
               window.electronAPI?.meetingTranscriptionSend?.(chunk, "mic");
               return;
@@ -1366,6 +1405,7 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
             ) {
               throw new Error("Meeting recording is no longer active");
             }
+            applyMicMuted(replacement, useMeetingRecordingStore.getState().micMuted);
             const nextSource = micContext.createMediaStreamSource(replacement);
             nextSource.connect(micProcessor);
             if (micAnalyser) nextSource.connect(micAnalyser);
@@ -1500,6 +1540,12 @@ export async function startRecording(args: StartRecordingArgs): Promise<boolean>
       if (!isCurrentStart()) {
         await teardownStart();
         return;
+      }
+
+      if (useMeetingRecordingStore.getState().micMuted) {
+        void window.electronAPI
+          ?.meetingTranscriptionSetMicMuted?.(sessionId, true)
+          .catch(() => undefined);
       }
 
       startOperation.markCommitted();
@@ -1652,6 +1698,7 @@ export async function stopRecording(expectedSessionId?: string): Promise<StopRec
       systemAudioSilentWarning: false,
       systemAudioInterrupted: null,
       currentMicLevel: 0,
+      micMuted: false,
       recordingStartedAt: null,
     });
 

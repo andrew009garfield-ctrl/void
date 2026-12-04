@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Check, Loader2, ShieldCheck, Sparkles, Users, X } from "../icons";
+import { Check, Loader2, MicOff, ShieldCheck, Sparkles, Users, X } from "../icons";
 import { useStickToBottom } from "../../hooks/useStickToBottom";
 import { Popover, PopoverTrigger, PopoverContent } from "../ui/popover";
 import { Toggle } from "../ui/toggle";
@@ -728,6 +728,8 @@ interface MeetingTranscriptChatProps {
   participants?: Array<{ email: string; displayName: string | null }>;
   selectedSegmentIds?: Set<string>;
   isRecording?: boolean;
+  /** The live recording's microphone is muted; system audio is still transcribed. */
+  micMuted?: boolean;
   isDiarizing?: boolean;
   sessionDiarizationEnabled?: boolean;
   sessionExpectedCount?: number;
@@ -757,6 +759,7 @@ export function MeetingTranscriptChat({
   participants,
   selectedSegmentIds,
   isRecording,
+  micMuted = false,
   isDiarizing,
   sessionDiarizationEnabled = true,
   sessionExpectedCount = 2,
@@ -852,14 +855,25 @@ export function MeetingTranscriptChat({
     </div>
   );
 
+  const micMutedStatus = isRecording && micMuted && (
+    <span
+      role="status"
+      className="flex items-center gap-1 rounded-md bg-amber-500/12 px-1.5 py-0.5 text-xs text-amber-700 dark:text-amber-400"
+    >
+      <MicOff size={12} className="shrink-0" />
+      {t("notes.editor.micMuted")}
+    </span>
+  );
+
   if (!hasContent) {
     return (
       <div className="h-full flex flex-col">
         {consentNotice}
-        <div className="flex-1 flex items-center justify-center px-5">
+        <div className="flex-1 flex flex-col items-center justify-center gap-2 px-5">
           <p className="text-xs text-muted-foreground/70 select-none">
             {t("notes.editor.conversationWillAppear")}
           </p>
+          {micMutedStatus}
         </div>
       </div>
     );
@@ -910,6 +924,7 @@ export function MeetingTranscriptChat({
               </span>
             )}
           </div>
+          {micMutedStatus}
           <div className="flex-1" />
           {!isDiarizing && sessionDiarizationEnabled && (
             <div className="flex items-center gap-1.5">

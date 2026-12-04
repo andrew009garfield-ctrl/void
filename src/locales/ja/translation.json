@@ -2818,6 +2818,9 @@
       "transcript": "文字起こし",
       "notes": "ノート",
       "conversationWillAppear": "会話がここに表示されます...",
+      "muteMic": "マイクをミュート",
+      "unmuteMic": "マイクのミュートを解除",
+      "micMuted": "マイクはミュート中",
       "linkedEvent": "リンクされたイベント",
       "noFolder": "フォルダなし",
       "participants": "参加者",
@@ -3058,7 +3061,8 @@
     },
     "meetingPill": {
       "returnToNote": "録音に戻る",
-      "waitingForMicrophone": "マイクを待っています"
+      "waitingForMicrophone": "マイクを待っています",
+      "micMuted": "マイクはミュート中"
     },
     "onboarding": {
       "llm": {

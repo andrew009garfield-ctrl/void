@@ -42,5 +42,30 @@ function SquareMark({ strokeWidth = 2, ...props }: MarkProps) {
   );
 }
 
+// The note recording's mute toggle: a microphone with a slash.
+function MicOffMark({ strokeWidth = 2, ...props }: MarkProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={24}
+      height={24}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M16 10V6a4 4 0 0 0-8 0v4a4 4 0 0 0 4 4 4 4 0 0 0 4-4Z" />
+      <path d="M20 10a8 8 0 0 1-16 0" />
+      <path d="M12 18v4" />
+      <path d="M8 22h8" />
+      <path d="m3 3 18 18" />
+    </svg>
+  );
+}
+
 export const Circle = createIcon("circle", CircleMark);
 export const Square = createIcon("square", SquareMark);
+export const MicOff = createIcon("mic-off", MicOffMark);

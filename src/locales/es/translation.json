@@ -2996,6 +2996,9 @@
       "transcript": "Transcripción",
       "notes": "Notas",
       "conversationWillAppear": "La conversación aparecerá aquí...",
+      "muteMic": "Silenciar micrófono",
+      "unmuteMic": "Activar micrófono",
+      "micMuted": "Micrófono silenciado",
       "linkedEvent": "Evento vinculado",
       "noFolder": "Sin carpeta",
       "participants": "Participantes"
@@ -3118,7 +3121,8 @@
     },
     "meetingPill": {
       "returnToNote": "Volver a la grabación",
-      "waitingForMicrophone": "Esperando el micrófono"
+      "waitingForMicrophone": "Esperando el micrófono",
+      "micMuted": "Micrófono silenciado"
     },
     "context": {
       "moveToFolder": "Mover a carpeta",

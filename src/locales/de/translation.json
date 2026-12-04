@@ -3286,6 +3286,9 @@
       "transcript": "Transkript",
       "notes": "Notizen",
       "conversationWillAppear": "Gespräch wird hier angezeigt...",
+      "muteMic": "Mikrofon stummschalten",
+      "unmuteMic": "Mikrofon einschalten",
+      "micMuted": "Mikrofon stummgeschaltet",
       "linkedEvent": "Verknüpftes Ereignis",
       "noFolder": "Kein Ordner",
       "participants": "Teilnehmer"
@@ -3408,7 +3411,8 @@
     },
     "meetingPill": {
       "returnToNote": "Zurück zur Aufnahme",
-      "waitingForMicrophone": "Warte auf Mikrofon"
+      "waitingForMicrophone": "Warte auf Mikrofon",
+      "micMuted": "Mikrofon stummgeschaltet"
     },
     "empty": {
       "title": "Noch keine Notizen hier",

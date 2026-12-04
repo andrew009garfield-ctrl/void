@@ -3286,6 +3286,9 @@
       "transcript": "Transcript",
       "notes": "Notes",
       "conversationWillAppear": "Conversation will appear here...",
+      "muteMic": "Mute microphone",
+      "unmuteMic": "Unmute microphone",
+      "micMuted": "Microphone muted",
       "linkedEvent": "Linked event",
       "noFolder": "No folder",
       "participants": "Participants"
@@ -3408,7 +3411,8 @@
     },
     "meetingPill": {
       "returnToNote": "Return to recording",
-      "waitingForMicrophone": "Waiting for microphone"
+      "waitingForMicrophone": "Waiting for microphone",
+      "micMuted": "Microphone muted"
     },
     "empty": {
       "title": "No notes here yet",

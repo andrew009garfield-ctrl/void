@@ -3,7 +3,7 @@ import { createIcon } from "./createIcon";
 import * as Nucleo from "./nucleo";
 
 export type { IconComponent, IconProps } from "./createIcon";
-export { Circle, Square } from "./primitives";
+export { Circle, MicOff, Square } from "./primitives";
 
 export const AlertCircle = createIcon("alert-circle", Nucleo.CircleWarningOutline24);
 export const AlertTriangle = createIcon("alert-triangle", Nucleo.TriangleWarningOutline24);
