@@ -1,5 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
 
 // mergeWithTranscript is pure, but diarization.js pulls in helpers that reach
 // for electron at load time. Stub the pieces they touch so the merge rules can
@@ -16,6 +19,7 @@ require.cache[require.resolve("electron")] = {
 };
 
 const DiarizationManager = require("../../src/helpers/diarization.js");
+const DeepgramStreaming = require("../../src/helpers/deepgramStreaming.js");
 
 const systemSegment = (timestamp, text) => ({ source: "system", timestamp, text });
 const micSegment = (timestamp, text) => ({ source: "mic", timestamp, text });
@@ -29,6 +33,54 @@ test("a segment between clusters takes the nearest cluster, not the first", () =
     [
       { start: 0, end: 5, speaker: "speaker_0" },
       { start: 60, end: 70, speaker: "speaker_1" },
+    ]
+  );
+
+  assert.equal(merged[0].speaker, "speaker_1");
+});
+
+test("a row followed by a pause keeps its own speaker, not the busier one after it", () => {
+  const manager = new DiarizationManager();
+
+  // Five words take about 2 s; the next row only arrives at 30 s.
+  const merged = manager.mergeWithTranscript(
+    [systemSegment(10, "yes I agree with that"), systemSegment(30, "so as I was saying")],
+    [
+      { start: 10, end: 12.5, speaker: "speaker_0" },
+      { start: 12.5, end: 34, speaker: "speaker_1" },
+    ]
+  );
+
+  assert.equal(merged[0].speaker, "speaker_0");
+  assert.equal(merged[1].speaker, "speaker_1");
+});
+
+test("a row written without spaces is measured by its words", () => {
+  const manager = new DiarizationManager();
+
+  // About 11 words, so about 4 s of speech, not a single space-separated word.
+  const merged = manager.mergeWithTranscript(
+    [systemSegment(10, "我们下周三下午再来讨论这个预算问题吧"), systemSegment(30, "好的")],
+    [
+      { start: 8, end: 10.8, speaker: "speaker_0" },
+      { start: 10.8, end: 14.5, speaker: "speaker_1" },
+      { start: 14.5, end: 30, speaker: "speaker_2" },
+    ]
+  );
+
+  assert.equal(merged[0].speaker, "speaker_1");
+});
+
+test("a last row stamped just before the recording starts still covers its words", () => {
+  const manager = new DiarizationManager();
+
+  // Ten words take about 4 s and reach well into speaker_1; a fixed 2.5 s
+  // window would end at 2 s and pick speaker_0.
+  const merged = manager.mergeWithTranscript(
+    [systemSegment(-0.5, "hello there everyone how are you all doing this morning")],
+    [
+      { start: -2, end: 1, speaker: "speaker_0" },
+      { start: 1, end: 4, speaker: "speaker_1" },
     ]
   );
 
