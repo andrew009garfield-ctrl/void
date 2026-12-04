@@ -111,6 +111,7 @@ import type {
 } from "../types/electron";
 import logger from "../utils/logger";
 import { SettingsRow, InferenceModeSelector } from "./ui/SettingsSection";
+import OpenSourceLicenses from "./settings/OpenSourceLicenses";
 import type { InferenceModeOption } from "./ui/SettingsSection";
 import { useSettingsLayout } from "./ui/useSettingsLayout";
 import { useUsage } from "../hooks/useUsage";
@@ -4117,6 +4118,8 @@ EOF`,
                   </SettingsPanelRow>
                 </SettingsPanel>
               </div>
+
+              <OpenSourceLicenses />
             </div>
           </div>
         );
