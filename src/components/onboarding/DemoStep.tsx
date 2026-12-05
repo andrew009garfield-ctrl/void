@@ -16,7 +16,7 @@ import type {
   OnboardingDemoKind,
   OnboardingDemoStatus,
 } from "../../types/electron";
-import founderAvatar from "../../assets/logo.svg";
+import founderAvatar from "../../assets/icon-256.png";
 import gmailMark from "../../assets/icons/gmail.svg";
 
 /**
