@@ -22,6 +22,7 @@ import type { CalendarAccount } from "../types/calendar";
 import ApiKeysSection from "./ApiKeysSection";
 import CliIntegrationCard from "./CliIntegrationCard";
 import McpIntegrationCard from "./McpIntegrationCard";
+import { VOID_CLOUD_AVAILABLE } from "../config/voidCloud";
 import googleCalendarIcon from "../assets/icons/google-calendar.svg";
 import microsoftCalendarIcon from "../assets/icons/microsoft-calendar.svg";
 import appleCalendarIcon from "../assets/icons/apple-calendar.svg";
@@ -429,6 +430,8 @@ export default function IntegrationsView({ isPaid, onUpgrade }: IntegrationsView
         </SettingsPanel>
       </div>
 
+      {VOID_CLOUD_AVAILABLE ? (
+        <>
       <div>
         <SectionLabel>{t("integrations.sections.api")}</SectionLabel>
         <SettingsPanel>
@@ -473,6 +476,20 @@ export default function IntegrationsView({ isPaid, onUpgrade }: IntegrationsView
         <SectionLabel>{t("integrations.sections.cli")}</SectionLabel>
         <CliIntegrationCard isPaid={isPaid} onUpgrade={onUpgrade} />
       </div>
+        </>
+      ) : (
+        <div>
+          <SectionLabel>{t("integrations.developer.title")}</SectionLabel>
+          <div className="rounded-lg border border-border bg-card p-4">
+            <p className="text-xs font-semibold text-foreground">
+              {t("integrations.developer.comingSoon")}
+            </p>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+              {t("integrations.developer.description")}
+            </p>
+          </div>
+        </div>
+      )}
 
       {!hasAccounts && (
         <div className="rounded-lg border border-border/70 dark:border-border-subtle/60 bg-muted/20 dark:bg-surface-2/30 p-4 flex items-start gap-3">

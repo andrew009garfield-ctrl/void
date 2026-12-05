@@ -478,7 +478,7 @@
       "systemAudioDescription": "Lets the meeting recorder hear the other side of your calls — meetings, lectures, podcasts. You can turn this on later in Settings.",
       "optional": "Optional",
       "recommended": "Recommended",
-      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch Void's toggle off and back on. If Void isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email support@alexishq.in."
+      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch Void's toggle off and back on. If Void isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email andrew009garfield@gmail.com."
     },
     "transcription": {
       "title": "Transcription Setup",
@@ -3955,6 +3955,11 @@
       "pro": "Pro",
       "proLimit": "Unlimited",
       "upgrade": "Upgrade"
+    },
+    "developer": {
+      "title": "Developer access",
+      "comingSoon": "API, MCP server and CLI: coming soon",
+      "description": "Programmatic access arrives with Void Cloud. Calendars and your own API keys work today."
     },
     "notABot": {
       "title": "Void is a meeting recorder, not a bot",
