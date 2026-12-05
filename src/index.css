@@ -117,27 +117,27 @@
 }
 
 .dark {
-  /* Dark mode — charcoal surfaces with clear elevation hierarchy
+  /* Dark mode — pitch-black window, near-black elevation steps; charcoal surfaces with clear elevation hierarchy
      Base L=0.22 (charcoal) with 0.05 steps between layers.
      Hue 260 (purple) with minimal chroma for sophistication. */
-  --color-background: #17152a;
+  --color-background: #000000;
   --color-foreground: #ece8da;
-  --color-card: #1f1d36;
+  --color-card: #0b0b10;
   --color-card-foreground: oklch(0.93 0 0);
-  --color-popover: #26233f;
+  --color-popover: #121118;
   --color-popover-foreground: oklch(0.93 0 0);
   --color-primary: #9b86f5;
-  --color-primary-foreground: #15132a;
-  --color-secondary: #25223f;
+  --color-primary-foreground: #0a0a14;
+  --color-secondary: #15141d;
   --color-secondary-foreground: oklch(0.9 0 0);
-  --color-muted: #1d1b33;
+  --color-muted: #0d0d12;
   --color-muted-foreground: #a9a6bd;
   --color-accent: #9b86f5;
-  --color-accent-foreground: #15132a;
+  --color-accent-foreground: #0a0a14;
   --color-destructive: #ef7a58;
   --color-destructive-foreground: oklch(0.99 0 0);
-  --color-border: #36334f;
-  --color-input: #131126;
+  --color-border: #2a283a;
+  --color-input: #000000;
   --color-ring: #9b86f5;
   --color-success: oklch(0.7 0.18 145);
   --color-success-foreground: oklch(0.99 0 0);
@@ -147,16 +147,16 @@
   --color-info-foreground: oklch(0.99 0 0);
 
   /* Surface hierarchy — charcoal depth system (0.22 → 0.33) */
-  --color-surface-0: #17152a;
-  --color-surface-1: #1b1930;
-  --color-surface-2: #1f1d36;
-  --color-surface-3: #26233f;
-  --color-surface-raised: #2e2b4a;
-  --color-surface-window: #1c1a31;
+  --color-surface-0: #000000;
+  --color-surface-1: #08080c;
+  --color-surface-2: #0e0e14;
+  --color-surface-3: #15141d;
+  --color-surface-raised: #1d1c28;
+  --color-surface-window: #000000;
 
   /* Border states */
-  --color-border-subtle: #2c2946;
-  --color-border-hover: #46426a;
+  --color-border-subtle: #1c1b28;
+  --color-border-hover: #403d5a;
   --color-border-active: #9b86f5;
   --color-link: #b4a4f8;
 
