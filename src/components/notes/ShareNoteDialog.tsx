@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { VOID_CLOUD_AVAILABLE } from "../../config/voidCloud";
 import { useTranslation } from "react-i18next";
 import { Check, Copy, FileText, Link2, Loader2, MoreHorizontal, Users } from "../icons";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/dialog";
@@ -679,9 +680,17 @@ export default function ShareNoteDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md gap-3 p-5">
-        <DialogTitle className="text-base">{t("noteEditor.share.dialog.title")}</DialogTitle>
+        <DialogTitle className="text-base">
+          {VOID_CLOUD_AVAILABLE
+            ? t("noteEditor.share.dialog.title")
+            : t("noteEditor.share.exportOnly.title")}
+        </DialogTitle>
 
-        {!cloudId ? (
+        {!VOID_CLOUD_AVAILABLE ? (
+          <DialogDescription className="text-xs text-foreground/50">
+            {t("noteEditor.share.exportOnly.description")}
+          </DialogDescription>
+        ) : !cloudId ? (
           <>
             <DialogDescription className="text-xs text-foreground/50">
               {sharingRestrictedByPolicy
@@ -985,7 +994,7 @@ export default function ShareNoteDialog({
         )}
 
         {exportOptions.length > 0 && (
-          <div className="mt-1 border-t border-border/70 pt-3">
+          <div className={cn("mt-1 pt-3", VOID_CLOUD_AVAILABLE && "border-t border-border/70")}>
             <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground/55">
               {t("noteEditor.share.dialog.export")}
             </p>

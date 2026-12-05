@@ -3991,6 +3991,11 @@
     "deleteConfirm": "Delete",
     "share": {
       "button": "Share",
+      "exportOnly": {
+        "button": "Export",
+        "title": "Export note",
+        "description": "Save or copy this note in another format. Sharing by link arrives with Void Cloud."
+      },
       "dialog": {
         "title": "Share note",
         "description": "Invite people by email or share a link to this note.",
