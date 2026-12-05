@@ -1,15 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Void Meeting Companion",
-  "version": "0.1.0",
-  "description": "Sends the live captions of your Google Meet calls to the Void desktop app as a speaker-labelled meeting note. Nothing leaves your computer.",
+  "version": "0.2.0",
+  "description": "Sends the live captions of your Google Meet calls to the Void desktop app as a speaker-labelled meeting note. In Assistant mode it joins your calendar's meetings by itself as 'Void Assistant'. Nothing leaves your computer.",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "128": "icons/icon-128.png" },
   "action": {
     "default_title": "Void Meeting Companion",
     "default_popup": "popup.html",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
   },
-  "permissions": ["storage"],
+  "permissions": ["storage", "alarms"],
   "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [

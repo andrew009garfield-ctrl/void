@@ -1725,7 +1725,7 @@
       "codeLabel": "Pairing code",
       "step1": "Load the extension from the browser-extension folder (chrome://extensions, Developer mode, Load unpacked).",
       "step2": "Open the extension and paste the pairing code above.",
-      "step3": "Join a Meet call. Captions are turned on for you and the note arrives when the call ends.",
+      "step3": "Join a Meet call. Captions are turned on for you and the note arrives when the call ends. For auto-join, turn on Assistant mode in a separate browser profile.",
       "reset": "Reset pairing code",
       "resetWarning": "Paired browsers will stop working.",
       "resetConfirm": "Reset",

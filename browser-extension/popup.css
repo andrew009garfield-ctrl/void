@@ -14,3 +14,4 @@ button:focus-visible, input:focus-visible { outline:2px solid var(--accent); out
 #status.bad { color:var(--bad); }
 #status.good { color:var(--good); }
 [hidden] { display:none !important; }
+.hint { color:var(--muted); font-size:12px; }

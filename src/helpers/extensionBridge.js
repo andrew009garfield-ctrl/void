@@ -7,6 +7,7 @@ const debugLogger = require("./debugLogger");
 const { isPortAvailable } = require("../utils/serverUtils");
 const { broadcastToWindows } = require("./windowBroadcast");
 const { buildMeetingNote } = require("./extensionMeetingNote");
+const { shapeUpcomingEvents } = require("./extensionEvents");
 
 // Local-only endpoint for the Void browser extension. Separate from the CLI
 // bridge: the CLI token is regenerated on every launch and lives in a file, but
@@ -172,6 +173,14 @@ class ExtensionBridge {
 
     if (req.method === "GET" && pathname === "/v1/ping") {
       return sendJson(res, 200, { ok: true }, origin);
+    }
+
+    if (req.method === "GET" && pathname === "/v1/events/upcoming") {
+      const url = new URL(req.url || "/", `http://${HOST}`);
+      const requested = Number(url.searchParams.get("minutes"));
+      const minutes = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), 240) : 30;
+      const events = shapeUpcomingEvents(this.db.getUpcomingEvents(minutes));
+      return sendJson(res, 200, { data: events }, origin);
     }
 
     if (req.method === "POST" && pathname === "/v1/meetings") {

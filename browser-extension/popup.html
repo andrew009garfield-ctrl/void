@@ -24,6 +24,14 @@
     <button id="save" type="button">Save</button>
   </section>
   <label class="check"><input id="auto" type="checkbox"> Start automatically when I join a call</label>
+  <section id="assistantBox">
+    <label class="check"><input id="assistant" type="checkbox"> Assistant mode: join my calendar's Meet calls by itself</label>
+    <div id="assistantFields" hidden>
+      <label for="assistantName">Name shown in the call</label>
+      <input id="assistantName" type="text" autocomplete="off" spellcheck="false" maxlength="40">
+      <p class="hint">Use a separate browser profile that is signed out of Google, so it joins as a guest with this name instead of as you. The host may need to admit it.</p>
+    </div>
+  </section>
 </main>
 <script src="popup.js"></script>
 </body>

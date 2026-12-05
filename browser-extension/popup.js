@@ -27,6 +27,13 @@ async function refresh() {
   const { token } = await chrome.storage.sync.get("token");
   const { autoStart } = await chrome.storage.sync.get({ autoStart: true });
   $("auto").checked = autoStart;
+  const { assistantMode, assistantName } = await chrome.storage.sync.get({
+    assistantMode: false,
+    assistantName: "Void Assistant",
+  });
+  $("assistant").checked = assistantMode;
+  $("assistantFields").hidden = !assistantMode;
+  if (document.activeElement !== $("assistantName")) $("assistantName").value = assistantName;
   $("pair").hidden = Boolean(token);
 
   const ping = await chrome.runtime.sendMessage({ type: "ping" });
@@ -72,6 +79,17 @@ $("save").addEventListener("click", async () => {
 $("auto").addEventListener("change", () =>
   chrome.storage.sync.set({ autoStart: $("auto").checked })
 );
+
+$("assistant").addEventListener("change", async () => {
+  await chrome.storage.sync.set({ assistantMode: $("assistant").checked });
+  $("assistantFields").hidden = !$("assistant").checked;
+});
+
+$("assistantName").addEventListener("change", () => {
+  const name = $("assistantName").value.trim().slice(0, 40) || "Void Assistant";
+  $("assistantName").value = name;
+  chrome.storage.sync.set({ assistantName: name });
+});
 
 $("toggle").addEventListener("click", async () => {
   const tab = await meetTab();
