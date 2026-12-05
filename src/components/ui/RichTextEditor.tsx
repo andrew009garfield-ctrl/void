@@ -5,6 +5,7 @@ import TaskList from "@tiptap/extension-task-list";
 import TaskItem from "@tiptap/extension-task-item";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Markdown } from "tiptap-markdown";
+import { MarginMarks } from "./marginMarks";
 import { cn } from "../lib/utils";
 import { createMentionExtension } from "./RichTextEditorMention";
 import type { MentionPerson } from "../../utils/mentionMarkdown";
@@ -49,6 +50,7 @@ export function RichTextEditor({
         orderedList: { keepMarks: true },
       }),
       TaskList,
+      MarginMarks,
       TaskItem.configure({ nested: true }),
       Placeholder.configure({
         placeholder: placeholder || "",

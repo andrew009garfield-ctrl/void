@@ -1677,7 +1677,7 @@ a:hover {
 .rich-text-editor-content {
   outline: none;
   unicode-bidi: plaintext;
-  padding: 0.75rem 1.25rem 5rem;
+  padding: 0.75rem 1.25rem 5rem 2.25rem;
   font-size: 0.875rem;
   line-height: 1.7;
   color: var(--color-foreground);
@@ -1770,6 +1770,46 @@ a:hover {
 .rich-text-editor-content ::selection {
   background: oklch(0.62 0.22 175 / 0.15);
 }
+
+/* Margin marks: a shape in the gutter beside lines that begin "Action:",
+   "Decision:" or "Question:". The shape differs per kind, so colour is never
+   the only cue. Applied by components/ui/marginMarks.ts; the text is unchanged. */
+.rich-text-editor-content .margin-mark {
+  position: relative;
+}
+
+.rich-text-editor-content .margin-mark::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1.5rem;
+  top: 0.5em;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: currentColor;
+  mask: var(--mark-shape) center / contain no-repeat;
+  -webkit-mask: var(--mark-shape) center / contain no-repeat;
+  pointer-events: none;
+}
+
+.rich-text-editor-content li.margin-mark--item::before {
+  inset-inline-start: -2.25rem;
+}
+
+.rich-text-editor-content .margin-mark[data-mark="action"] {
+  --mark-shape: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' d='M3 1h10a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V3a2 2 0 012-2zm7.7 4.3L7 9 5.3 7.3 4 8.6l3 3 5-5z'/%3e%3c/svg%3e");
+}
+
+.rich-text-editor-content .margin-mark[data-mark="decision"] {
+  --mark-shape: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M8 0.5L15.5 8 8 15.5 0.5 8z'/%3e%3c/svg%3e");
+}
+
+.rich-text-editor-content .margin-mark[data-mark="question"] {
+  --mark-shape: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3e%3cpath fill-rule='evenodd' d='M8 0.5a7.5 7.5 0 100 15 7.5 7.5 0 000-15zM8 11.6a1 1 0 110 2 1 1 0 010-2zM8 3a2.7 2.7 0 011 5.2V9H7.2V7.4H8A.9.9 0 108 5.6a.9.9 0 00-.9.8H5.3A2.7 2.7 0 018 3z'/%3e%3c/svg%3e");
+}
+
+.rich-text-editor-content .margin-mark[data-mark="action"]::before { color: var(--color-primary); }
+.rich-text-editor-content .margin-mark[data-mark="decision"]::before { color: var(--color-success); }
+.rich-text-editor-content .margin-mark[data-mark="question"]::before { color: var(--color-warning); }
 
 /* Task list (checkboxes) */
 .rich-text-editor-content ul[data-type="taskList"] {
