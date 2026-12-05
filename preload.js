@@ -1269,6 +1269,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
   mcalStartOAuth: () => ipcRenderer.invoke("mcal-start-oauth"),
   mcalDisconnect: (email) => ipcRenderer.invoke("mcal-disconnect", email),
   mcalGetConnectionStatus: () => ipcRenderer.invoke("mcal-get-connection-status"),
+  extensionBridgeGetPairing: () => ipcRenderer.invoke("extension-bridge-get-pairing"),
+  extensionBridgeRegenerate: () => ipcRenderer.invoke("extension-bridge-regenerate"),
   mcalSetPrimaryOnly: (value) => ipcRenderer.invoke("mcal-set-primary-only", value),
 
   // Apple Calendar (macOS EventKit)

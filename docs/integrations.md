@@ -8,6 +8,7 @@ What works today in Void, and what is planned.
 - **Apple Calendar (macOS only).** Reads Calendar.app, so iCloud, Google and Exchange calendars appear together.
 - **Your own API keys.** Settings > Speech-to-Text and Language Models. Keys stay on the device.
 - **Local models.** Whisper and Parakeet for speech; Ollama, LM Studio or any OpenAI-compatible server for language models.
+- **Browser extension (Google Meet).** Settings > Integrations > Browser. Sends live captions to Void as a speaker-labelled meeting note. See `browser-extension/README.md`.
 - **Firebase accounts.** Optional email/password or Google sign-in for syncing across devices.
 
 ## Planned

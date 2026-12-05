@@ -1719,7 +1719,20 @@
           "unpaid": "Unpaid"
         }
       },
-      "developer": {
+      "extension": {
+      "title": "Void Meeting Companion",
+      "description": "A browser extension that turns your Google Meet captions into a speaker-labelled meeting note in Void. It sends text to this app only, never to a server.",
+      "codeLabel": "Pairing code",
+      "step1": "Load the extension from the browser-extension folder (chrome://extensions, Developer mode, Load unpacked).",
+      "step2": "Open the extension and paste the pairing code above.",
+      "step3": "Join a Meet call. Captions are turned on for you and the note arrives when the call ends.",
+      "reset": "Reset pairing code",
+      "resetWarning": "Paired browsers will stop working.",
+      "resetConfirm": "Reset",
+      "notRunning": "The connection is not running. Restart Void to try again.",
+      "loading": "Loading..."
+    },
+    "developer": {
         "title": "API keys",
         "description": "Programmatic access scoped to this workspace.",
         "empty": "No API keys yet. Create one to integrate with this workspace.",
@@ -3901,6 +3914,7 @@
       "connectFailedDescription": "Something went wrong while connecting to Calendar.app. Please restart Void and try again."
     },
     "sections": {
+      "browser": "Browser",
       "calendar": "Calendar",
       "api": "API",
       "mcp": "MCP",

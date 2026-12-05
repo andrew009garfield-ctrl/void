@@ -3065,6 +3065,16 @@ declare global {
       // Microsoft Calendar
       mcalStartOAuth?: () => Promise<{ success: boolean; email?: string; error?: string }>;
       mcalDisconnect?: (email?: string) => Promise<{ success: boolean; error?: string }>;
+      extensionBridgeGetPairing?: () => Promise<{
+        running: boolean;
+        port: number | null;
+        token: string;
+      }>;
+      extensionBridgeRegenerate?: () => Promise<{
+        running: boolean;
+        port: number | null;
+        token: string;
+      }>;
       mcalGetConnectionStatus?: () => Promise<{
         connected: boolean;
         accounts: Array<{ email: string }>;

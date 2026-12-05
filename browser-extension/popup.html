@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Meeting Companion</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <h1>Void</h1>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="meeting" hidden>
+    <p id="meetingInfo"></p>
+    <button id="toggle" type="button"></button>
+  </section>
+  <section id="draftBox" hidden>
+    <p id="draftInfo"></p>
+    <button id="sendDraft" type="button">Send to Void</button>
+  </section>
+  <section id="pair">
+    <label for="token">Pairing code</label>
+    <input id="token" type="text" autocomplete="off" spellcheck="false" placeholder="Paste from Void: Integrations">
+    <button id="save" type="button">Save</button>
+  </section>
+  <label class="check"><input id="auto" type="checkbox"> Start automatically when I join a call</label>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@ import type { CalendarAccount } from "../types/calendar";
 import ApiKeysSection from "./ApiKeysSection";
 import CliIntegrationCard from "./CliIntegrationCard";
 import McpIntegrationCard from "./McpIntegrationCard";
+import ExtensionIntegrationCard from "./ExtensionIntegrationCard";
 import { VOID_CLOUD_AVAILABLE } from "../config/voidCloud";
 import googleCalendarIcon from "../assets/icons/google-calendar.svg";
 import microsoftCalendarIcon from "../assets/icons/microsoft-calendar.svg";
@@ -428,6 +429,11 @@ export default function IntegrationsView({ isPaid, onUpgrade }: IntegrationsView
             </SettingsPanelRow>
           )}
         </SettingsPanel>
+      </div>
+
+      <div>
+        <SectionLabel>{t("integrations.sections.browser")}</SectionLabel>
+        <ExtensionIntegrationCard />
       </div>
 
       {VOID_CLOUD_AVAILABLE ? (

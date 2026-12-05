@@ -283,6 +283,7 @@ const dockManager = require("./src/helpers/dockManager");
 const autoStart = require("./src/helpers/autoStart");
 const IPCHandlers = require("./src/helpers/ipcHandlers");
 const CliBridge = require("./src/helpers/cliBridge");
+const ExtensionBridge = require("./src/helpers/extensionBridge");
 const UpdateManager = require("./src/updater");
 const GlobeKeyManager = require("./src/helpers/globeKeyManager");
 const DevServerManager = require("./src/helpers/devServerManager");
@@ -346,6 +347,7 @@ let meetingAecManager = null;
 let qdrantManager = null;
 let ipcHandlers = null;
 let cliBridge = null;
+let extensionBridge = null;
 let globeKeyAlertShown = false;
 let macAccessibilityFeaturesReady = false;
 let startMacAccessibilityFeatures = null;
@@ -1127,6 +1129,16 @@ async function startApp() {
   cliBridge.start().catch((err) => {
     debugLogger.error("CLI bridge failed to start", { error: err.message });
     cliBridge = null;
+  });
+
+  extensionBridge = new ExtensionBridge(databaseManager);
+  extensionBridge.start().catch((err) => {
+    debugLogger.error("Extension bridge failed to start", { error: err.message });
+  });
+  ipcMain.handle("extension-bridge-get-pairing", () => extensionBridge.getPairing());
+  ipcMain.handle("extension-bridge-regenerate", () => {
+    extensionBridge.regenerateToken();
+    return extensionBridge.getPairing();
   });
 
   await migrateCookieToBearerToken();
@@ -2106,6 +2118,10 @@ function performSyncTeardown() {
   if (cliBridge) {
     cliBridge.stop().catch(() => {});
     cliBridge = null;
+  }
+  if (extensionBridge) {
+    extensionBridge.stop().catch(() => {});
+    extensionBridge = null;
   }
   if (hotkeyManager) {
     hotkeyManager.unregisterAll();
