@@ -96,7 +96,7 @@
     "src/workers/**/*"
   ],
   "extraResources": [
-    ".env",
+    { "from": "build/public.env", "to": ".env" },
     {
       "from": "src/assets",
       "to": "src/assets",
