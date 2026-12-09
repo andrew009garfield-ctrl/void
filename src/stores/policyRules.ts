@@ -68,7 +68,7 @@ export function isUpdateRequiredByOrg(state: PolicyDecisionSnapshot): boolean {
   return compareAppVersions(state.appVersion, minAppVersion) < 0;
 }
 
-/** Fail closed while unresolved, allow unmanaged users, else ask the policy. */
+/** Allow while unresolved or unmanaged (Void has no org policy server), else ask the policy. */
 function managedPolicyDecision(
   state: PolicyDecisionSnapshot,
   decide: (policy: OrgPolicy) => boolean

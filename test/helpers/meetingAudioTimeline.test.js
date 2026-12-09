@@ -57,6 +57,7 @@ function harness({ native = true, local = false } = {}) {
       },
     },
     meetingSystemAudioWatchdog: watchdog,
+    DeepgramStreaming: class DeepgramStreaming {},
     meetingEchoLeakDetector: { recordSystemChunk: (buffer) => echo.push(buffer) },
     meetingAecEnabled: true,
     flushPendingMeetingMicChunks() {},

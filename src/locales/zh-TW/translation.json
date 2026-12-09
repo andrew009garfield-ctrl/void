@@ -2519,6 +2519,20 @@
       "upgradeCta": "立即升級",
       "upgradedTitle": "已升級至 Enterprise",
       "upgradedDescription": "{{workspace}} 現已升級至 Enterprise。"
+    },
+    "voidPlan": {
+      "title": "方案與帳單",
+      "description": "使用你自己的 API 金鑰或本機模型，Void 可免費使用。",
+      "freeLabel": "Void（免費）",
+      "freeDescription": "使用你自己的金鑰或本機模型，無限聽寫與會議筆記，無需帳號。",
+      "current": "目前方案",
+      "cloudLabel": "Void Cloud",
+      "cloudDescription": "託管轉錄與 AI，無需管理金鑰，另有雲端會議機器人。即將推出。",
+      "waitlistLabel": "候補名單",
+      "waitlistFailed": "無法加入候補名單，請再試一次。",
+      "waitlistDescription": "Void Cloud 上線時透過電子郵件通知你。",
+      "joined": "你已在名單中",
+      "join": "加入候補名單"
     }
   },
   "models": {
@@ -3735,7 +3749,8 @@
       "calendar": "行事曆",
       "api": "API",
       "mcp": "MCP",
-      "cli": "CLI"
+      "cli": "CLI",
+      "browser": "瀏覽器"
     },
     "api": {
       "title": "API 金鑰",
@@ -3790,6 +3805,24 @@
     "notABot": {
       "title": "Void 是會議錄製工具，不是機器人",
       "description": "Void 直接從您的系統擷取音訊 — 它不會以參與者身分加入您的會議。只需連接日曆，正常記錄筆記即可。"
+    },
+    "developer": {
+      "title": "開發者存取",
+      "comingSoon": "API、MCP 伺服器與 CLI：即將推出",
+      "description": "程式化存取將隨 Void Cloud 推出。日曆與你自己的 API 金鑰現已可用。"
+    },
+    "extension": {
+      "title": "Void Meeting Companion",
+      "description": "一款瀏覽器擴充功能，可將 Google Meet 字幕轉為 Void 中標示發言者的會議筆記。文字只會傳送到本應用程式，絕不會傳送到伺服器。",
+      "codeLabel": "配對碼",
+      "step1": "從 browser-extension 資料夾載入擴充功能（chrome://extensions，開發人員模式，載入未封裝項目）。",
+      "step2": "開啟擴充功能並貼上上方的配對碼。",
+      "step3": "加入 Meet 通話。字幕會自動開啟，通話結束後筆記會送達。若要自動加入，請在獨立的瀏覽器設定檔中開啟助理模式。",
+      "reset": "重設配對碼",
+      "resetWarning": "已配對的瀏覽器將停止運作。",
+      "resetConfirm": "重設",
+      "notRunning": "連線未執行。請重新啟動 Void 後再試一次。",
+      "loading": "載入中..."
     }
   },
   "calendar": {
@@ -3901,6 +3934,11 @@
           "loadFailed": "無法載入分享設定",
           "retry": "重試"
         }
+      },
+      "exportOnly": {
+        "button": "匯出",
+        "title": "匯出筆記",
+        "description": "以其他格式儲存或複製此筆記。連結分享將隨 Void Cloud 推出。"
       }
     }
   },

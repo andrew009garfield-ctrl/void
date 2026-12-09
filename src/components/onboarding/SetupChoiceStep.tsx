@@ -30,7 +30,6 @@ import { cn } from "../lib/utils";
 // Only the Local card opens the warning dialog now — BYOK goes
 // straight through from the "Choose your API setup" modal.
 import warningBackdrop from "../../assets/onboarding-setup-warning-hero.webp";
-import apiSetupHero from "../../assets/onboarding-api-setup-hero.webp";
 
 type SetupMode = Exclude<OnboardingSetupMode, null>;
 type AdvancedSetupMode = Exclude<SetupMode, "cloud">;
@@ -376,7 +375,9 @@ export default function SetupChoiceStep({
               so it lands at ~2x for the 420x238 slot. */}
           <div
             className="flex h-[190px] items-center justify-center rounded-2xl bg-cover bg-center"
-            style={{ backgroundImage: `url(${apiSetupHero})` }}
+            style={{
+              backgroundImage: "linear-gradient(150deg, #1f1d33 0%, #3a2f73 60%, #9b86f5 140%)",
+            }}
           >
             {/* Frame 35: pad 10 20, gap 7, radius 38, 16/140% medium. */}
             <span className="inline-flex items-center gap-1.5 rounded-[38px] border border-[var(--onboarding-control-border)] bg-[var(--onboarding-surface)] px-4 py-2 text-sm font-medium leading-[1.4] text-[var(--onboarding-text-primary)]">

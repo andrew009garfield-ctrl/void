@@ -65,6 +65,8 @@ test("Note Recording modes survive the follow-flag migration", async (t) => {
   const { storage } = installBrowserGlobals(t);
   const vite = await createRendererServer(t, {
     cachePrefix: "void-meeting-follow-flags-test-",
+    // These cases pin the migration logic with the hosted cloud available.
+    mockModules: { "/config/voidCloud": `export const VOID_CLOUD_AVAILABLE = true;` },
   });
 
   // Migrations run once per module evaluation, so every case re-evaluates the

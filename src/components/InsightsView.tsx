@@ -20,6 +20,7 @@ import { cn } from "./lib/utils";
 import { Button } from "./ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Tooltip } from "./ui/tooltip";
+import { VOID_CLOUD_AVAILABLE } from "../config/voidCloud";
 
 type ActivityDay = { date: string; words: number };
 
@@ -422,8 +423,13 @@ export default function InsightsView({ onSignIn }: InsightsViewProps) {
     insightsSyncEnabled,
     unclaimedCount,
   });
+  // Insights sync and the leaderboard need the hosted service.
   const showSyncAction =
-    activeTab === "usage" && isSignedIn && authValidated && (!syncActive || claimAvailable);
+    VOID_CLOUD_AVAILABLE &&
+    activeTab === "usage" &&
+    isSignedIn &&
+    authValidated &&
+    (!syncActive || claimAvailable);
   const syncActionDisabled = !canToggleSync || !dataRetentionEnabled || !syncAllowedByPolicy;
   const syncStatusLabel = syncActive
     ? syncError
@@ -439,9 +445,11 @@ export default function InsightsView({ onSignIn }: InsightsViewProps) {
             <TabsTrigger value="usage" className="h-6 px-2.5 text-xs rounded-[5px]">
               {t("insights.yourUsage")}
             </TabsTrigger>
-            <TabsTrigger value="leaderboard" className="h-6 px-2.5 text-xs rounded-[5px]">
-              {t("insights.leaderboard.title")}
-            </TabsTrigger>
+            {VOID_CLOUD_AVAILABLE && (
+              <TabsTrigger value="leaderboard" className="h-6 px-2.5 text-xs rounded-[5px]">
+                {t("insights.leaderboard.title")}
+              </TabsTrigger>
+            )}
           </TabsList>
 
           {activeTab === "usage" ? (
@@ -495,16 +503,18 @@ export default function InsightsView({ onSignIn }: InsightsViewProps) {
             </p>
           )}
         </TabsContent>
-        <TabsContent value="leaderboard" className="mt-0">
-          <Suspense fallback={null}>
-            <LeaderboardView
-              enableInsightsSync={enableInsightsSync}
-              insightsSyncEnabled={insightsSyncEnabled}
-              onSignIn={onSignIn}
-              syncAllowedByPolicy={syncAllowedByPolicy}
-            />
-          </Suspense>
-        </TabsContent>
+        {VOID_CLOUD_AVAILABLE && (
+          <TabsContent value="leaderboard" className="mt-0">
+            <Suspense fallback={null}>
+              <LeaderboardView
+                enableInsightsSync={enableInsightsSync}
+                insightsSyncEnabled={insightsSyncEnabled}
+                onSignIn={onSignIn}
+                syncAllowedByPolicy={syncAllowedByPolicy}
+              />
+            </Suspense>
+          </TabsContent>
+        )}
       </Tabs>
       {optInDialog}
     </div>

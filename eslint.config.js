@@ -40,4 +40,17 @@ module.exports = [
       "no-var": "off",
     },
   },
+  // Browser extension: runs in pages and the extension service worker.
+  {
+    files: ["browser-extension/**/*.js"],
+    ignores: ["browser-extension/test/**"],
+    languageOptions: {
+      sourceType: "script",
+      globals: {
+        ...globals.browser,
+        ...globals.serviceworker,
+        ...globals.webextensions,
+      },
+    },
+  },
 ];

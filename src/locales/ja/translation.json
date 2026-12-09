@@ -2519,6 +2519,20 @@
       "upgradeCta": "今すぐアップグレード",
       "upgradedTitle": "Enterpriseにアップグレードしました",
       "upgradedDescription": "{{workspace}}はEnterpriseになりました。"
+    },
+    "voidPlan": {
+      "title": "プランと請求",
+      "description": "Void は、ご自身の API キーまたはローカルモデルで無料で使えます。",
+      "freeLabel": "Void（無料）",
+      "freeDescription": "ご自身のキーまたはローカルモデルで、音声入力と会議メモを無制限に利用できます。アカウントは不要です。",
+      "current": "現在のプラン",
+      "cloudLabel": "Void Cloud",
+      "cloudDescription": "キー管理が不要なホスト型の文字起こしと AI、クラウド会議ボットを提供します。近日公開。",
+      "waitlistLabel": "ウェイトリスト",
+      "waitlistFailed": "ウェイトリストに参加できませんでした。もう一度お試しください。",
+      "waitlistDescription": "Void Cloud の公開時にメールでお知らせします。",
+      "joined": "登録済みです",
+      "join": "ウェイトリストに参加"
     }
   },
   "models": {
@@ -3735,7 +3749,8 @@
       "calendar": "カレンダー",
       "api": "API",
       "mcp": "MCP",
-      "cli": "CLI"
+      "cli": "CLI",
+      "browser": "ブラウザ"
     },
     "api": {
       "title": "APIキー",
@@ -3790,6 +3805,24 @@
     "notABot": {
       "title": "Void はミーティング録音ツールであり、ボットではありません",
       "description": "Void はシステムから直接オーディオをキャプチャします — 参加者としてミーティングに参加することはありません。カレンダーを接続して、通常通りノートを取るだけです。"
+    },
+    "developer": {
+      "title": "開発者アクセス",
+      "comingSoon": "API、MCP サーバー、CLI：近日公開",
+      "description": "プログラムからのアクセスは Void Cloud とともに提供されます。カレンダーとご自身の API キーは今すぐ使えます。"
+    },
+    "extension": {
+      "title": "Void Meeting Companion",
+      "description": "Google Meet の字幕を、話者付きの会議メモとして Void に取り込むブラウザ拡張機能です。テキストはこのアプリにのみ送信され、サーバーには送られません。",
+      "codeLabel": "ペアリングコード",
+      "step1": "browser-extension フォルダから拡張機能を読み込みます（chrome://extensions、デベロッパーモード、パッケージ化されていない拡張機能を読み込む）。",
+      "step2": "拡張機能を開き、上のペアリングコードを貼り付けます。",
+      "step3": "Meet の通話に参加します。字幕は自動でオンになり、通話終了後にメモが届きます。自動参加するには、別のブラウザプロファイルでアシスタントモードをオンにしてください。",
+      "reset": "ペアリングコードをリセット",
+      "resetWarning": "ペアリング済みのブラウザは動作しなくなります。",
+      "resetConfirm": "リセット",
+      "notRunning": "接続が実行されていません。Void を再起動してもう一度お試しください。",
+      "loading": "読み込み中..."
     }
   },
   "calendar": {
@@ -3901,6 +3934,11 @@
           "loadFailed": "共有設定を読み込めませんでした",
           "retry": "再試行"
         }
+      },
+      "exportOnly": {
+        "button": "エクスポート",
+        "title": "メモをエクスポート",
+        "description": "このメモを別の形式で保存またはコピーします。リンクでの共有は Void Cloud で提供されます。"
       }
     }
   },

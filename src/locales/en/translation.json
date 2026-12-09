@@ -1719,20 +1719,7 @@
           "unpaid": "Unpaid"
         }
       },
-      "extension": {
-      "title": "Void Meeting Companion",
-      "description": "A browser extension that turns your Google Meet captions into a speaker-labelled meeting note in Void. It sends text to this app only, never to a server.",
-      "codeLabel": "Pairing code",
-      "step1": "Load the extension from the browser-extension folder (chrome://extensions, Developer mode, Load unpacked).",
-      "step2": "Open the extension and paste the pairing code above.",
-      "step3": "Join a Meet call. Captions are turned on for you and the note arrives when the call ends. For auto-join, turn on Assistant mode in a separate browser profile.",
-      "reset": "Reset pairing code",
-      "resetWarning": "Paired browsers will stop working.",
-      "resetConfirm": "Reset",
-      "notRunning": "The connection is not running. Restart Void to try again.",
-      "loading": "Loading..."
-    },
-    "developer": {
+      "developer": {
         "title": "API keys",
         "description": "Programmatic access scoped to this workspace.",
         "empty": "No API keys yet. Create one to integrate with this workspace.",
@@ -2625,6 +2612,20 @@
       "upgradeCta": "Upgrade now",
       "upgradedTitle": "Upgraded to Enterprise",
       "upgradedDescription": "{{workspace}} is now on Enterprise."
+    },
+    "voidPlan": {
+      "title": "Plans & billing",
+      "description": "Void is free to use with your own API keys or local models.",
+      "freeLabel": "Void (Free)",
+      "freeDescription": "Unlimited dictation and meeting notes with your own keys or local models. No account needed.",
+      "current": "Current plan",
+      "cloudLabel": "Void Cloud",
+      "cloudDescription": "Hosted transcription and AI with no keys to manage, plus cloud meeting bot. Coming soon.",
+      "waitlistLabel": "Waitlist",
+      "waitlistFailed": "Could not join the waitlist. Try again.",
+      "waitlistDescription": "Get an email when Void Cloud launches.",
+      "joined": "You're on the list",
+      "join": "Join waitlist"
     }
   },
   "models": {
@@ -3978,6 +3979,19 @@
     "notABot": {
       "title": "Void is a meeting recorder, not a bot",
       "description": "Void captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
+    },
+    "extension": {
+      "title": "Void Meeting Companion",
+      "description": "A browser extension that turns your Google Meet captions into a speaker-labelled meeting note in Void. It sends text to this app only, never to a server.",
+      "codeLabel": "Pairing code",
+      "step1": "Load the extension from the browser-extension folder (chrome://extensions, Developer mode, Load unpacked).",
+      "step2": "Open the extension and paste the pairing code above.",
+      "step3": "Join a Meet call. Captions are turned on for you and the note arrives when the call ends. For auto-join, turn on Assistant mode in a separate browser profile.",
+      "reset": "Reset pairing code",
+      "resetWarning": "Paired browsers will stop working.",
+      "resetConfirm": "Reset",
+      "notRunning": "The connection is not running. Restart Void to try again.",
+      "loading": "Loading..."
     }
   },
   "notesView": {

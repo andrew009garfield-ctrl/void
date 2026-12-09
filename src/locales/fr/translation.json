@@ -2612,6 +2612,20 @@
       "upgradeCta": "Mettre à niveau",
       "upgradedTitle": "Mise à niveau effectuée",
       "upgradedDescription": "{{workspace}} est maintenant sur Enterprise."
+    },
+    "voidPlan": {
+      "title": "Forfaits et facturation",
+      "description": "Void est gratuit avec vos propres clés d'API ou modèles locaux.",
+      "freeLabel": "Void (Gratuit)",
+      "freeDescription": "Dictée illimitée et notes de réunion avec vos propres clés ou modèles locaux. Aucun compte requis.",
+      "current": "Forfait actuel",
+      "cloudLabel": "Void Cloud",
+      "cloudDescription": "Transcription et IA hébergées sans clés à gérer, plus un bot de réunion cloud. Bientôt disponible.",
+      "waitlistLabel": "Liste d'attente",
+      "waitlistFailed": "Impossible de rejoindre la liste d'attente. Réessayez.",
+      "waitlistDescription": "Recevez un e-mail au lancement de Void Cloud.",
+      "joined": "Vous êtes sur la liste",
+      "join": "Rejoindre la liste d'attente"
     }
   },
   "models": {
@@ -3904,7 +3918,8 @@
       "calendar": "Calendrier",
       "api": "API",
       "mcp": "MCP",
-      "cli": "CLI"
+      "cli": "CLI",
+      "browser": "Navigateur"
     },
     "api": {
       "title": "Clés API",
@@ -3959,6 +3974,24 @@
     "notABot": {
       "title": "Void est un enregistreur de réunions, pas un bot",
       "description": "Void capture l'audio directement depuis votre système — il ne rejoint jamais vos réunions en tant que participant. Connectez simplement votre calendrier et prenez vos notes normalement."
+    },
+    "developer": {
+      "title": "Accès développeur",
+      "comingSoon": "API, serveur MCP et CLI : bientôt disponibles",
+      "description": "L'accès programmatique arrive avec Void Cloud. Les calendriers et vos propres clés d'API fonctionnent dès aujourd'hui."
+    },
+    "extension": {
+      "title": "Void Meeting Companion",
+      "description": "Une extension de navigateur qui transforme les sous-titres de Google Meet en note de réunion avec intervenants identifiés dans Void. Elle envoie le texte uniquement à cette application, jamais à un serveur.",
+      "codeLabel": "Code d'appairage",
+      "step1": "Chargez l'extension depuis le dossier browser-extension (chrome://extensions, Mode développeur, Charger l'extension non empaquetée).",
+      "step2": "Ouvrez l'extension et collez le code d'appairage ci-dessus.",
+      "step3": "Rejoignez un appel Meet. Les sous-titres sont activés pour vous et la note arrive à la fin de l'appel. Pour la participation automatique, activez le mode Assistant dans un profil de navigateur séparé.",
+      "reset": "Réinitialiser le code d'appairage",
+      "resetWarning": "Les navigateurs appairés cesseront de fonctionner.",
+      "resetConfirm": "Réinitialiser",
+      "notRunning": "La connexion n'est pas active. Redémarrez Void pour réessayer.",
+      "loading": "Chargement..."
     }
   },
   "notesView": {
@@ -4030,6 +4063,11 @@
           "loadFailed": "Impossible de charger les paramètres de partage",
           "retry": "Réessayer"
         }
+      },
+      "exportOnly": {
+        "button": "Exporter",
+        "title": "Exporter la note",
+        "description": "Enregistrez ou copiez cette note dans un autre format. Le partage par lien arrive avec Void Cloud."
       }
     }
   },

@@ -8,7 +8,7 @@ import { canManageSystemAudioInApp } from "../../utils/systemAudioAccess";
 import googleCalendarIcon from "../../assets/icons/google-calendar.svg";
 import microsoftCalendarIcon from "../../assets/icons/microsoft-calendar.webp";
 import appleCalendarIcon from "../../assets/icons/apple-calendar.webp";
-import meetingDetectedPanel from "../../assets/onboarding-notes-meeting-detected.webp";
+import voidIcon from "../../assets/icon-64.png";
 
 type ProviderId = "google" | "microsoft" | "apple";
 
@@ -137,16 +137,20 @@ export default function CalendarConnectionsStep() {
             was composited for the right-hand slot, so its bleed runs off the
             artwork's right edge — now the card's inner edge. It needs
             re-exporting with the bleed on the left. */}
-        <img
-          src={meetingDetectedPanel}
-          alt=""
+        {/* Drawn in code so it carries Void's own icon and palette. */}
+        <div
           aria-hidden="true"
-          width={198}
-          height={220}
-          decoding="async"
-          draggable={false}
-          className="h-44 w-40 shrink-0 select-none object-cover"
-        />
+          className="relative flex h-44 w-40 shrink-0 select-none items-center overflow-hidden bg-[linear-gradient(160deg,#1f1d33_0%,#2c2552_55%,#5b3fd6_130%)]"
+        >
+          <div className="ms-3 flex items-center gap-2 rounded-xl bg-[#121118]/90 py-2 pe-6 ps-2 shadow-[0_6px_18px_rgb(0_0_0/0.35)]">
+            <img src={voidIcon} alt="" width={28} height={28} draggable={false} className="size-7 rounded-md" />
+            <span className="flex flex-col">
+              {/* Illustrative sample, not copy. */}
+              <span className="text-[11px] font-semibold leading-tight text-[#ece8da]">Meeting detected</span>
+              <span className="text-[10px] leading-tight text-[#a9a6bd]">Take notes?</span>
+            </span>
+          </div>
+        </div>
 
         {/* Flexible copy panel beside the fixed-aspect artwork. */}
         <div className="flex min-w-0 flex-1 flex-col gap-3 bg-[var(--onboarding-surface)] px-3.5 py-4 text-start">

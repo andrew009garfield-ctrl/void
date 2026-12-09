@@ -16,6 +16,7 @@ function runStartup({ lockAvailable, hidden }) {
     getPath: () => "/fixture/user-data",
     setPath() {},
     setDesktopName() {},
+    setAsDefaultProtocolClient: () => true,
     requestSingleInstanceLock: () => {
       events.push(["lock"]);
       return lockAvailable;

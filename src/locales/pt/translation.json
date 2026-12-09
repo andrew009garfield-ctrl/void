@@ -2498,6 +2498,20 @@
       "upgradeCta": "Fazer upgrade agora",
       "upgradedTitle": "Upgrade concluído",
       "upgradedDescription": "{{workspace}} agora está no Enterprise."
+    },
+    "voidPlan": {
+      "title": "Planos e cobrança",
+      "description": "O Void é gratuito com suas próprias chaves de API ou modelos locais.",
+      "freeLabel": "Void (Grátis)",
+      "freeDescription": "Ditado ilimitado e notas de reuniões com suas próprias chaves ou modelos locais. Sem conta.",
+      "current": "Plano atual",
+      "cloudLabel": "Void Cloud",
+      "cloudDescription": "Transcrição e IA hospedadas sem chaves para gerenciar, mais bot de reuniões na nuvem. Em breve.",
+      "waitlistLabel": "Lista de espera",
+      "waitlistFailed": "Não foi possível entrar na lista de espera. Tente novamente.",
+      "waitlistDescription": "Receba um e-mail quando o Void Cloud for lançado.",
+      "joined": "Você está na lista",
+      "join": "Entrar na lista de espera"
     }
   },
   "models": {
@@ -3735,7 +3749,8 @@
       "calendar": "Calendário",
       "api": "API",
       "mcp": "MCP",
-      "cli": "CLI"
+      "cli": "CLI",
+      "browser": "Navegador"
     },
     "api": {
       "title": "Chaves de API",
@@ -3790,6 +3805,24 @@
     "notABot": {
       "title": "O Void é um gravador de reuniões, não um bot",
       "description": "O Void captura áudio diretamente do seu sistema — ele nunca entra nas suas reuniões como participante. Basta conectar seu calendário e fazer anotações normalmente."
+    },
+    "developer": {
+      "title": "Acesso para desenvolvedores",
+      "comingSoon": "API, servidor MCP e CLI: em breve",
+      "description": "O acesso programático chega com o Void Cloud. Calendários e suas próprias chaves de API funcionam hoje."
+    },
+    "extension": {
+      "title": "Void Meeting Companion",
+      "description": "Uma extensão de navegador que transforma as legendas do Google Meet em uma nota de reunião com falantes identificados no Void. Envia texto apenas para este app, nunca para um servidor.",
+      "codeLabel": "Código de pareamento",
+      "step1": "Carregue a extensão da pasta browser-extension (chrome://extensions, Modo do desenvolvedor, Carregar sem compactação).",
+      "step2": "Abra a extensão e cole o código de pareamento acima.",
+      "step3": "Entre em uma chamada do Meet. As legendas são ativadas para você e a nota chega quando a chamada termina. Para entrada automática, ative o modo Assistente em um perfil de navegador separado.",
+      "reset": "Redefinir código de pareamento",
+      "resetWarning": "Os navegadores pareados deixarão de funcionar.",
+      "resetConfirm": "Redefinir",
+      "notRunning": "A conexão não está ativa. Reinicie o Void para tentar novamente.",
+      "loading": "Carregando..."
     }
   },
   "calendar": {
@@ -3901,6 +3934,11 @@
           "loadFailed": "Não foi possível carregar as configurações de compartilhamento",
           "retry": "Tentar novamente"
         }
+      },
+      "exportOnly": {
+        "button": "Exportar",
+        "title": "Exportar nota",
+        "description": "Salve ou copie esta nota em outro formato. O compartilhamento por link chega com o Void Cloud."
       }
     }
   },

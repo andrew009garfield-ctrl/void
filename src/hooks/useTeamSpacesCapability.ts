@@ -4,6 +4,7 @@ import {
   readTeamSpacesAvailable,
   subscribeTeamSpacesCapability,
 } from "../lib/teamSpacesCapability";
+import { VOID_CLOUD_AVAILABLE } from "../config/voidCloud";
 
 /**
  * Whether the TEAM SPACES section should render. Every signed-in user gets it;
@@ -14,5 +15,7 @@ import {
 export function useTeamSpacesCapability(isSignedIn: boolean): boolean {
   const spaces = useSpaces();
   const available = useSyncExternalStore(subscribeTeamSpacesCapability, readTeamSpacesAvailable);
+  // Team spaces live on the hosted service; without it there is nothing to join.
+  if (!VOID_CLOUD_AVAILABLE) return false;
   return isSignedIn && (available || spaces.some((space) => space.kind === "team"));
 }

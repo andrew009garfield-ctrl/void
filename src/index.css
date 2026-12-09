@@ -1908,3 +1908,11 @@ a:hover {
   border-radius: 8px;
   background-color: var(--color-border);
 }
+
+/* Keyboard focus safety net (WCAG 2.4.7). Unlayered, so it outranks the
+   `outline-none` utility, but only on elements that remove the outline without
+   drawing their own focus style. */
+.outline-none:focus-visible:not([class*="focus-visible:ring"]):not([class*="focus-visible:outline"]):not([class*="focus:ring"]):not([class*="focus-visible:border"]) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}

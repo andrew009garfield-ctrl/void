@@ -107,6 +107,7 @@ function streamingHarness({ language, spokenLanguages, onSegment = () => {} }) {
     fragmentFilterLanguages,
     isWrongScriptFragment,
     debugLogger: { debug() {} },
+    DeepgramStreaming: class DeepgramStreaming {},
     meetingEchoLeakDetector: { isMicProbablyRenderBleed: () => false },
     shouldSuppressMicTranscriptSegment: () => noSuppression,
     shouldSkipDuplicateMicSegment: () => false,
