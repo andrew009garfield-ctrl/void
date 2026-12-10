@@ -103,7 +103,7 @@ test("extractArchive falls back to unzipper when system unzip is unavailable", a
   }
 });
 
-test("extractArchive rejects on corrupt zip when both extraction methods fail", async () => {
+test("extractArchive rejects on corrupt zip when both extraction methods fail", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, async () => {
   const origExecFile = cp.execFile;
   cp.execFile = function (cmd, _args, cb) {
     if (cmd === "unzip") {

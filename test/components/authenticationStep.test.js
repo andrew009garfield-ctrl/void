@@ -274,12 +274,12 @@ test("email authentication discovers accounts, restores drafts, and persists the
   );
   assert.match(textContent(signUp), /auth\.passwordForm\.createAccountButton/);
 
-  // A self-hosted deployment without the discovery endpoint still gets sign-up,
-  // and no error for the missing endpoint.
+  // Without the discovery endpoint (Firebase auth has none) the flow defaults to
+  // sign-in; Firebase's user-not-found flips it to sign-up. No error is shown.
   const missingEndpoint = createHarness();
   missingEndpoint.discoveryResult = null;
   const selfHosted = await submitEmail(missingEndpoint, "user@selfhosted.example");
-  assert.ok(inputByPlaceholder(selfHosted, "auth.passwordForm.fullNamePlaceholder"));
+  assert.ok(!inputByPlaceholder(selfHosted, "auth.passwordForm.fullNamePlaceholder"));
   assert.doesNotMatch(textContent(selfHosted), /auth\.errors\./);
 
   const unavailableDiscovery = createHarness();

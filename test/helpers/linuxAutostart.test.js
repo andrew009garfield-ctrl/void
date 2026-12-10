@@ -170,6 +170,8 @@ test(
 
 test(
   "an icon the package already installed is referenced, not copied into the user theme",
+  // XDG_DATA_DIRS is colon-separated, which a Windows drive letter breaks.
+  { skip: process.platform === "win32" },
   withTmpXdgDirs(async (root) => {
     const { setAutostartEnabled, getDesktopFilePath } = await load();
 

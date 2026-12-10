@@ -57,8 +57,16 @@ function harness({ native = true, local = false } = {}) {
       },
     },
     meetingSystemAudioWatchdog: watchdog,
+    MEETING_MIC_STATS_LOG_LIMIT: 200,
+    meetingMicStatsLogCount: 0,
+    meetingConnectionOptions: null,
+    MEETING_MIC_BLEED_LOOKBACK_MS: 500,
     DeepgramStreaming: class DeepgramStreaming {},
-    meetingEchoLeakDetector: { recordSystemChunk: (buffer) => echo.push(buffer) },
+    meetingEchoLeakDetector: {
+      recordSystemChunk: (buffer) => echo.push(buffer),
+      isSystemSpeaking: () => false,
+      isMicProbablyRenderBleed: () => false,
+    },
     meetingAecEnabled: true,
     flushPendingMeetingMicChunks() {},
     meetingLiveSpeakerActive: true,
@@ -89,6 +97,7 @@ function harness({ native = true, local = false } = {}) {
     ${section("const sendMeetingAudio =", "// The Windows helper reports capture_silent")}
     ${section("const startManagedMeetingSystemAudio =", "const fallBackToMicOnly =")}
     globalThis.startCapture = () => startManagedMeetingSystemAudio({ sender: {} }, capture, "warning");
+    globalThis.dispatchMicAudio = (buffer) => dispatchMeetingAudioBuffer(buffer, "mic");
     globalThis.replaySystemAudio = (streaming) => replayMeetingReconnectAudio("system", streaming);
   `,
     context

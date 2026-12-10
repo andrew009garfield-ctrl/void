@@ -60,7 +60,7 @@ test("rejects a packaged ONNX Runtime library missing a universal architecture s
   );
 });
 
-test("validates the versioned ONNX Runtime library from a packaged app", () => {
+test("validates the versioned ONNX Runtime library from a packaged app", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, () => {
   const appPath = "/tmp/Void.app";
   const result = sherpaDownloader.verifyPackagedMacosParakeet?.(appPath, {
     readDirectory(directory) {

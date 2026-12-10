@@ -102,7 +102,7 @@ test("derives tar flags from the archive extension", async () => {
   }
 });
 
-test("kills and rejects a tar process that does not exit before the timeout", async () => {
+test("kills and rejects a tar process that does not exit before the timeout", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, async () => {
   const child = makeChild();
 
   await assert.rejects(
@@ -116,7 +116,7 @@ test("kills and rejects a tar process that does not exit before the timeout", as
   assert.equal(child.killed, true);
 });
 
-test("rejects after the kill grace period when the killed process never closes", async () => {
+test("rejects after the kill grace period when the killed process never closes", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, async () => {
   const child = makeChild({ closeOnKill: false });
 
   await assert.rejects(

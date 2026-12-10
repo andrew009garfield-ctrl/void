@@ -11,6 +11,8 @@ test("the Voice Assistant scope is seeded from Chat once for profiles that never
   const { storage } = installBrowserGlobals(t);
   const vite = await createRendererServer(t, {
     cachePrefix: "void-dictation-agent-seed-test-",
+    // These cases pin the migration logic with the hosted cloud available.
+    mockModules: { "/config/voidCloud": `export const VOID_CLOUD_AVAILABLE = true;` },
   });
   const load = async (seed) => {
     storage.clear();

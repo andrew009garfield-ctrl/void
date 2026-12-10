@@ -20,6 +20,7 @@ require.cache[require.resolve("../../src/helpers/safeTempDir.js")] = {
 };
 
 // Pin to linux-x64 so asset-config resolution behaves identically on any host
+const REAL_PLATFORM = process.platform;
 Object.defineProperty(process, "platform", { value: "linux" });
 Object.defineProperty(process, "arch", { value: "x64" });
 
@@ -169,7 +170,9 @@ test("CUDA: resolves its exact asset from the pinned tag and installs binary + c
   const binDir = path.join(userDataDir, "bin", "whisper-cuda");
   const binaryPath = path.join(binDir, "whisper-server-linux-x64-cuda");
   assert.ok(fs.existsSync(binaryPath));
-  assert.ok(fs.statSync(binaryPath).mode & 0o100, "binary is executable");
+  if (REAL_PLATFORM !== "win32") {
+    assert.ok(fs.statSync(binaryPath).mode & 0o100, "binary is executable");
+  }
   assert.ok(fs.existsSync(path.join(binDir, "libggml-cuda.so")), "companion lib copied");
   assert.ok(!fs.existsSync(path.join(binDir, "README.md")), "unrelated files not copied");
   assert.equal(manager.getCudaBinaryPath(), binaryPath);

@@ -99,7 +99,7 @@ test("encoded folder keys cannot collide with logical folder names", (t) => {
   );
 });
 
-test("writes reject a symlinked folder that resolves outside the mirror", (t) => {
+test("writes reject a symlinked folder that resolves outside the mirror", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, (t) => {
   const basePath = fs.mkdtempSync(path.join(os.tmpdir(), "void-markdown-mirror-"));
   const outsidePath = fs.mkdtempSync(path.join(os.tmpdir(), "void-markdown-outside-"));
   t.after(() => fs.rmSync(basePath, { recursive: true, force: true }));
@@ -113,7 +113,7 @@ test("writes reject a symlinked folder that resolves outside the mirror", (t) =>
   assert.equal(markdownMirror.getFolderPath("linked"), null);
 });
 
-test("writes reject a symlinked note file without changing its target", (t) => {
+test("writes reject a symlinked note file without changing its target", { skip: process.platform === "win32" ? "POSIX-only behaviour (symlinks, paths, tar)" : false }, (t) => {
   const basePath = fs.mkdtempSync(path.join(os.tmpdir(), "void-markdown-mirror-"));
   const outsidePath = fs.mkdtempSync(path.join(os.tmpdir(), "void-markdown-outside-"));
   t.after(() => fs.rmSync(basePath, { recursive: true, force: true }));
