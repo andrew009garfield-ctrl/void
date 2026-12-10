@@ -85,6 +85,7 @@ const HyprlandShortcutManager = require("./hyprlandShortcut");
 const AssemblyAiStreaming = require("./assemblyAiStreaming");
 const { i18nMain, changeLanguage } = require("./i18nMain");
 const DeepgramStreaming = require("./deepgramStreaming");
+const { registerRendererFetchProxy } = require("./rendererFetchProxy");
 const { GeminiLiveStreaming, GEMINI_LIVE_MODEL } = require("./geminiLiveStreaming");
 const CortiStreaming = require("./cortiStreaming");
 const OpenAIRealtimeStreaming = require("./openaiRealtimeStreaming");
@@ -6055,6 +6056,16 @@ class IPCHandlers {
     // Honors system proxy via Electron's net stack. useSessionCookies:false so
     // Electron doesn't auto-attach jar cookies on top of our explicit headers.
     const proxyFetch = (url, init = {}) => net.fetch(url, { ...init, useSessionCookies: false });
+    // Cross-origin fetches from the renderer (AI providers, Ollama, LM Studio)
+    // run here because the control panel keeps webSecurity on.
+    registerRendererFetchProxy({
+      ipcMain,
+      fetchImpl: proxyFetch,
+      isTrustedSender: (event) => {
+        const url = event.senderFrame?.url || "";
+        return url.startsWith("file://") || url.startsWith("http://localhost:");
+      },
+    });
     const withPolicyHeaders = (headers) => withPolicyRequestHeaders(headers, app.getVersion());
     const handleCloudApiRequest = createCloudApiRequestHandler({
       getApiUrl,

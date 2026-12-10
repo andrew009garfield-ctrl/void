@@ -227,11 +227,10 @@ const CONTROL_PANEL_CONFIG = {
     // sandbox: false is required because the preload script bridges IPC
     // between the renderer and main process.
     sandbox: false,
-    // webSecurity: false disables same-origin policy. Required because in
-    // production the renderer loads from a file:// origin but makes
-    // cross-origin fetch calls to Better Auth, Gemini, OpenAI, and Groq APIs
-    // directly from the browser. These would be blocked by CORS otherwise.
-    webSecurity: false,
+    // webSecurity stays ON. Cross-origin calls (AI providers, Ollama, LM Studio)
+    // are made through the main process: see src/lib/rendererFetch.ts and
+    // src/helpers/rendererFetchProxy.js.
+    webSecurity: true,
     spellcheck: false,
     backgroundThrottling: false,
   },

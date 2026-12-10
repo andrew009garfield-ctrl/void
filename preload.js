@@ -63,6 +63,24 @@ const registerListener = (channel, handlerFactory) => {
 };
 
 contextBridge.exposeInMainWorld("electronAPI", {
+  // Cross-origin fetch proxy (see src/helpers/rendererFetchProxy.js).
+  netFetchStart: (id, url, init) => ipcRenderer.invoke("net-fetch:start", { id, url, init }),
+  netFetchAbort: (id) => ipcRenderer.send("net-fetch:abort", id),
+  onNetFetchChunk: (callback) => {
+    const listener = (_event, payload) => callback(payload);
+    ipcRenderer.on("net-fetch:chunk", listener);
+    return () => ipcRenderer.removeListener("net-fetch:chunk", listener);
+  },
+  onNetFetchEnd: (callback) => {
+    const listener = (_event, payload) => callback(payload);
+    ipcRenderer.on("net-fetch:end", listener);
+    return () => ipcRenderer.removeListener("net-fetch:end", listener);
+  },
+  onNetFetchError: (callback) => {
+    const listener = (_event, payload) => callback(payload);
+    ipcRenderer.on("net-fetch:error", listener);
+    return () => ipcRenderer.removeListener("net-fetch:error", listener);
+  },
   setOnboardingWindowMode: (mode) => ipcRenderer.invoke("onboarding-set-window-mode", mode),
   setOnboardingActive: (active) => ipcRenderer.invoke("onboarding-set-active", active),
   markMacAccessibilityFeaturesReady: (expectedAccountScope) =>
